@@ -1,1 +1,1 @@
-export type Language = "javascript" | "cpp";
+export type Language = "javascript" | "cpp" | "html";

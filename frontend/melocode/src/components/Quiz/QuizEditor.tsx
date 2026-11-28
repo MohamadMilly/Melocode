@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Button, Flex, Text } from "@radix-ui/themes";
 
 import AceEditor from "react-ace";
-
 import "ace-builds/src-noconflict/mode-javascript";
+import "ace-builds/src-noconflict/mode-html";
 import "ace-builds/src-noconflict/mode-c_cpp";
 import "ace-builds/src-noconflict/theme-cloud9_night";
 import "ace-builds/src-noconflict/ext-language_tools";

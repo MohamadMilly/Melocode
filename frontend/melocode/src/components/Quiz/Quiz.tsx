@@ -3,7 +3,7 @@ import { QuizTypeBadge } from "./QuizTypeBadge";
 import { useCallback, useEffect, useState } from "react";
 import { QuizSolution } from "./QuizSolution";
 import { useAuth } from "../../contexts/AuthContext";
-import { QUIZ_TYPES } from "../../shared/constants/quiz.type";
+
 import { QuizLevelBadge } from "./QuizLevelBadge";
 import { QuizQuestion } from "./QuizQuestion";
 import type { QuizGiveUp, QuizSubmission } from "@app/types";
@@ -11,7 +11,7 @@ import { SubmissionStatusBanner } from "./SubmissionStatusBanner";
 import type { QuizData } from "../../shared/types/Quiz.types";
 import { QuizProvider } from "../../providers/QuizProvider";
 import { QuizControls } from "./QuizControls";
-import { useMathJax } from "../../hooks/utils/useMathJax";
+
 import { MathJax } from "better-react-mathjax";
 
 type QuizProps = {
@@ -41,9 +41,9 @@ export function Quiz({
   const initialStarterCode = codeItem ? codeItem.content : "";
 
   const [userAnswer, setUserAnswer] = useState<string>(
-    quiz.type === QUIZ_TYPES.CODE ? initialStarterCode : "",
+    initialStarterCode ?? "",
   );
-
+  
   const hasCorrectSubmission = submission?.isCorrect ?? false;
   const hasGivenUp = !!giveUpData;
   const isQuizCompleted = hasCorrectSubmission || hasGivenUp;
