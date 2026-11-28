@@ -90,6 +90,8 @@ export const prisma = basePrisma.$extends({
           throw error;
         }
       },
+      // MOST CRITICAL : Global pagination limit to only 100 ! , i knew anyways users will not reach this limit :) , but we need to create
+       // a shared paginated result and logic
       async findMany({ model, operation, args, query }) {
         args = { ...args, take: 100 };
         return query(args);
