@@ -66,6 +66,10 @@ const paths: Record<string, { path: string; file: string }> = {
     path: "./cpp/basics_module",
     file: "programming-languages-comparison.mdx",
   },
+  "introduction-to-cpp-development": {
+    path: "./cpp/cpp_basics",
+    file: "introduction-to-cpp-development.mdx",
+  },
 };
 
 type LessonModule = {
