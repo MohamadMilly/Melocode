@@ -1,8 +1,16 @@
-import { BarChart3, BookOpen, Code2, Map, Trophy } from "lucide-react";
+import {
+  BarChart3,
+  BookOpen,
+  BrainCircuit,
+  Code2,
+  Map,
+  Trophy,
+} from "lucide-react";
 import AchievementsImage from "../../assets/images/preview/achievements.png";
 import AnalyticsImage from "../../assets/images/preview/analytics.png";
 import CodeEditorImage from "../../assets/images/preview/code_editor.png";
 import LessonImage from "../../assets/images/preview/lesson.png";
+import MelocodeAssistantImage from "../../assets/images/preview/melocode_assistant_feature.png";
 import ProgressMapImage from "../../assets/images/preview/progress_map.png";
 import type { Feature } from "../types/landing.types";
 
@@ -39,5 +47,13 @@ export const features: Feature[] = [
     title: "تحليلات تقدمك",
     description:
       "راجع مستواك وتابع عاداتك التعليمية لتعرف أين تتقدم وأين تحتاج إلى ممارسة أكثر.",
+  },
+  {
+    icon: BrainCircuit,
+    image: MelocodeAssistantImage,
+    imageAlt: "مساعد ميلوكود يشرح نمط Builder Pattern باللغة العربية",
+    title: "مساعد ميلوكود",
+    description:
+      "اطرح أسئلتك البرمجية واحصل على شرح للمفاهيم وأمثلة تساعدك على مواصلة التعلّم.",
   },
 ];

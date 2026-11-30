@@ -17,7 +17,7 @@ export function LandingFeatures() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 divide-y-1 divide-[color-mix(in_srgb,var(--gray-7)_18%,transparent)]">
-        {features.map(({ icon: Icon, image, title, description }) => (
+        {features.map(({ icon: Icon, image, imageAlt, title, description }) => (
           <Flex
             align={"start"}
             key={title}
@@ -27,7 +27,7 @@ export function LandingFeatures() {
             <div className="w-2/3 shrink-0 overflow-hidden rounded-md border border-[var(--gray-8)] bg-[var(--gray-2)] p-2 max-sm:w-full">
               <img
                 src={image}
-                alt=""
+                alt={imageAlt ?? ""}
                 className="h-full w-full rounded-sm object-contain object-center max-sm:max-h-[220px]"
               />
             </div>

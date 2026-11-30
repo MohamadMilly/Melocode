@@ -14,7 +14,7 @@ export function LandingHero() {
         <div className="mb-5 inline-flex items-center gap-2 text-[var(--accent-11)]">
           <Sparkles size={16} aria-hidden="true" />
           <Text size="2" weight="bold">
-            طريقك إلى عالم البرمجة
+            تعلّم قائم على الفهم والتطبيق
           </Text>
         </div>
         <Heading
@@ -23,9 +23,9 @@ export function LandingHero() {
           weight="bold"
           className="leading-[1.15]! animate-slideUp"
         >
-          تعلّم تطوير الويب,
+          تعلّم البرمجة،
           <span className="block text-[var(--accent-11)]">
-            بلغتك ومن أفضل المصادر العالمية.
+            من المبادئ إلى التطبيق العملي.
           </span>
         </Heading>
         <Text
@@ -34,8 +34,8 @@ export function LandingHero() {
           color="gray"
           className="mt-5 max-w-[560px] leading-[1.9]"
         >
-          دروس قصيرة وتحديات عملية تساعدك على بناء أساس قوي في البرمجة، مهما كان
-          مستوى خبرتك.
+          ابدأ من الأساسيات، وافهم لماذا تعمل المفاهيم البرمجية وكيف تُطبّقها من
+          خلال أمثلة واضحة وتمارين عملية.
         </Text>
         <Flex
           gap="3"
@@ -58,7 +58,7 @@ export function LandingHero() {
           )}
           <Button size={"3"} asChild variant="solid">
             <Link to={"/app"}>
-              {user ? "أكمل رحلتك" : " جرب درساً"}
+              {user ? "أكمل رحلتك" : "جرّب درساً"}
               <ArrowLeft size={18} aria-hidden="true" />
             </Link>
           </Button>
