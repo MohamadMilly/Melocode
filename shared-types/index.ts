@@ -53,6 +53,7 @@ export type User = {
   createdAt: Date;
   lessonProgresses?: UserLessonProgress[];
   profile?: Profile;
+  bestStreak: number;
   [key: string]: any;
 };
 

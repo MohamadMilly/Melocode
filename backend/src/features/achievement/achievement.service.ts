@@ -1,40 +1,37 @@
-import type { AchievementScope } from "@app/types";
+import type { Achievement, AchievementScope } from "@app/types";
 import { socketService } from "../../infrastructure/realtime/socketService.js";
-import { determineNextAchievement } from "./achievement.domain.js";
+import { detemineCurrentFrequency } from "./achievement.domain.js";
 import { achievementRepository } from "./achievement.repository.js";
+import { userRepository } from "../../shared/persistence/user.repository.js";
 
 async function processAchievement(userId: number, scope: AchievementScope) {
-  let achievement;
-
+  let achievement: Achievement;
   try {
-    const [achievementCount, lastAchievement] = await Promise.all([
+    const achievementCount =
       scope === "SUBMISSION"
-        ? achievementRepository.countCorrectSubmissions(userId)
-        : achievementRepository.countCompletedLessons(userId),
-      achievementRepository.findLastAchievement(userId, scope),
-    ]);
+        ? await achievementRepository.countCorrectSubmissions(userId)
+        : scope === "STREAK"
+          ? await userRepository.getUserBestStreak(userId)
+          : await achievementRepository.countCompletedLessons(userId);
 
-    const { isToCreate, nextFrequency } = determineNextAchievement(
-      lastAchievement,
-      achievementCount,
-    );
-    if (!isToCreate || !nextFrequency) {
+    if (achievementCount === null) return;
+
+    const currentFrequency = detemineCurrentFrequency(achievementCount);
+    if (!currentFrequency) {
       return;
     }
-
     const existingAchievement = await achievementRepository.findAchievement(
       userId,
       scope,
-      nextFrequency,
+      currentFrequency,
     );
     if (existingAchievement) {
       return;
     }
-
     achievement = await achievementRepository.createAchievement(
       userId,
       scope,
-      nextFrequency,
+      currentFrequency,
     );
   } catch (error) {
     console.error("Achievement processing failed:", error);
@@ -56,3 +53,6 @@ export const processSubmissionAchievement = (userId: number) =>
 
 export const processProgressAchievement = (userId: number) =>
   processAchievement(userId, "PROGRESS");
+
+export const processStreakAchievement = (userId: number) =>
+  processAchievement(userId, "STREAK");

@@ -51,6 +51,20 @@ export class UserRepository {
   getUserByUsername(username: string) {
     return this.prisma.user.findUnique({ where: { username } });
   }
+
+  findUserById(userId: number) {
+    return this.prisma.user.findUnique({ where: { id: userId } });
+  }
+
+  updateBestStreak(userId: number, bestStreak: number) {
+    return this.prisma.user.updateMany({
+      where: {
+        id: userId,
+        bestStreak: { lt: bestStreak },
+      },
+      data: { bestStreak },
+    });
+  }
 }
 
 export const userRepository = new UserRepository(prisma);

@@ -1,28 +1,14 @@
 import type { Achievement, AchievementFrequency } from "@app/types";
 import {
-  convertFrequency,
+
   frequencyToNumber,
+  numberToFrequency,
 } from "./achievement.constants.js";
 
-export function determineNextAchievement(
-  lastAchievement: Achievement | null | undefined,
-  achievementCount: number,
-): { isToCreate: boolean; nextFrequency?: AchievementFrequency } {
-  const currentFrequency = lastAchievement
-    ? frequencyToNumber[lastAchievement.frequency]
-    : 1;
-
-  const isToCreate =
-    !lastAchievement || achievementCount / currentFrequency >= 10;
-  if (!isToCreate) {
-    return { isToCreate: false };
+export function detemineCurrentFrequency(achievementCount: number): AchievementFrequency {
+  if (achievementCount === 0) {
+    return numberToFrequency[1];
   }
-
-  const nextFrequency = (
-    !lastAchievement
-      ? "ONE"
-      : convertFrequency(currentFrequency * 10)
-  ) as AchievementFrequency;
-
-  return { isToCreate: true, nextFrequency };
+  const nextAchievementFrequency = 10 ** (achievementCount.toString().length - 1);
+  return numberToFrequency[nextAchievementFrequency];
 }

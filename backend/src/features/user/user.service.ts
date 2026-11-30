@@ -50,6 +50,25 @@ export function createUserService(repository: UserRepository) {
       }
       return user;
     },
+
+    updateBestStreakIfHigher: async (
+      userId: number,
+    ): Promise<number | null> => {
+      const user = await repository.findUserById(userId);
+      if (!user) {
+        throw new UserNotFound(userId);
+      }
+
+      if (user.streak <= user.bestStreak) {
+        return null;
+      }
+
+      const updateResult = await repository.updateBestStreak(
+        userId,
+        user.streak,
+      );
+      return updateResult.count > 0 ? user.streak : null;
+    },
   };
 }
 

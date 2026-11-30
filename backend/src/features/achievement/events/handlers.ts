@@ -1,16 +1,18 @@
 import {
   processProgressAchievement,
   processSubmissionAchievement,
+  processStreakAchievement,
 } from "../achievement.service.js";
-
-type AchievementEventPayload = {
-  userId: number;
-};
+import type { AppEvents } from "../../../shared/types/appEvents.js";
 
 export const handleSubmissionAchievement = ({
   userId,
-}: AchievementEventPayload) => processSubmissionAchievement(userId);
+}: AppEvents["submission-created"]) => processSubmissionAchievement(userId);
 
 export const handleProgressAchievement = ({
   userId,
-}: AchievementEventPayload) => processProgressAchievement(userId);
+}: AppEvents["lesson-completed"]) => processProgressAchievement(userId);
+
+export const handleBestStreakUpdated = ({
+  userId,
+}: AppEvents["best-streak-updated"]) => processStreakAchievement(userId);

@@ -28,5 +28,6 @@ export const completeLesson = async ({
 
   const progress = await progressRepository.createProgress(userId, slug);
   eventEmitter.emit("lesson-completed", { userId });
+  eventEmitter.emit("streak-check", { userId });
   return progress;
 };

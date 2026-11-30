@@ -49,7 +49,9 @@ export const prisma = basePrisma.$extends({
 
           userArgs.include = {
             ...userArgs.include,
-            lessonProgresses: true,
+            lessonProgresses: {
+              orderBy: { completedAt: "asc" },
+            },
           };
 
           let result = await query(userArgs);

@@ -1,3 +1,5 @@
+import { AchievementFrequency } from "@app/types";
+
 export const frequencyToNumber = {
   ONE: 1,
   TEN: 10,
@@ -5,15 +7,9 @@ export const frequencyToNumber = {
   THOUSAND: 1000,
 };
 
-export function convertFrequency(
-  input: keyof typeof frequencyToNumber | number,
-): number | string | undefined {
-  if (typeof input === "string") {
-    return frequencyToNumber[input];
-  }
-
-  return Object.keys(frequencyToNumber).find(
-    (key) =>
-      frequencyToNumber[key as keyof typeof frequencyToNumber] === input,
-  );
-}
+export const numberToFrequency: Record<number, AchievementFrequency> = {
+  1: "ONE",
+  10: "TEN",
+  100: "HUNDRED",
+  1000: "THOUSAND",
+};
