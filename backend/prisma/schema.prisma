@@ -23,6 +23,7 @@ model User {
   giveUps          QuizGiveUp[]
   achievements     Achievement[]
   profile          Profile?
+  bestStreak Int   @default(0)   
 }
 
 model Achievement {
