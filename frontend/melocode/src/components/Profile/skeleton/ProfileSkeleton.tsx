@@ -1,4 +1,11 @@
-import { Avatar, Box, Card, Flex, Section, Skeleton } from "@radix-ui/themes";
+import {
+  Avatar,
+  Card,
+  Flex,
+  Grid,
+  Section,
+  Skeleton,
+} from "@radix-ui/themes";
 
 export function ProfileSkeleton() {
   return (
@@ -37,30 +44,35 @@ export function ProfileSkeleton() {
             </Flex>
           </Card>
 
-          <Flex direction={{ initial: "column", sm: "row" }} gap="4">
-            <Box className="flex-1">
-              <Card size="2" className="h-full border border-[var(--gray-5)]">
-                <Flex gap="3" align="center">
-                  <Skeleton width="24px" height="24px" />
-                  <Flex direction="column" gap="2">
-                    <Skeleton width="100px" height="16px" />
-                    <Skeleton width="45px" height="28px" />
-                  </Flex>
+          <Grid columns={{ initial: "1", sm: "2", lg: "3" }} gap="4">
+            <Card size="2" className="h-full border border-[var(--gray-5)]">
+              <Flex gap="3" align="center">
+                <Skeleton width="24px" height="24px" />
+                <Flex direction="column" gap="2">
+                  <Skeleton width="100px" height="16px" />
+                  <Skeleton width="45px" height="28px" />
                 </Flex>
-              </Card>
-            </Box>
-            <Box className="flex-1">
-              <Card size="2" className="h-full border border-[var(--gray-5)]">
-                <Flex gap="3" align="center">
-                  <Skeleton width="24px" height="24px" />
-                  <Flex direction="column" gap="2">
-                    <Skeleton width="100px" height="16px" />
-                    <Skeleton width="120px" height="22px" />
-                  </Flex>
+              </Flex>
+            </Card>
+            <Card size="2" className="h-full border border-[var(--gray-5)]">
+              <Flex gap="3" align="center">
+                <Skeleton width="24px" height="24px" />
+                <Flex direction="column" gap="2">
+                  <Skeleton width="100px" height="16px" />
+                  <Skeleton width="45px" height="28px" />
                 </Flex>
-              </Card>
-            </Box>
-          </Flex>
+              </Flex>
+            </Card>
+            <Card size="2" className="h-full border border-[var(--gray-5)]">
+              <Flex gap="3" align="center">
+                <Skeleton width="24px" height="24px" />
+                <Flex direction="column" gap="2">
+                  <Skeleton width="100px" height="16px" />
+                  <Skeleton width="120px" height="22px" />
+                </Flex>
+              </Flex>
+            </Card>
+          </Grid>
 
           <Flex wrap="wrap" gap="2">
             <Skeleton width="220px" height="220px" />
