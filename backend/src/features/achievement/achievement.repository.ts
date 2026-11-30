@@ -6,7 +6,7 @@ import {
 
 export class AchievementRepository {
   constructor(private readonly prisma: ExtendedPrismaClient) {}
-
+  
   countCorrectSubmissions(userId: number) {
     return this.prisma.quizSubmission.count({
       where: { userId, isCorrect: true },
@@ -41,8 +41,16 @@ export class AchievementRepository {
     scope: AchievementScope,
     frequency: AchievementFrequency,
   ) {
-    return this.prisma.achievement.create({
-      data: { userId, scope, frequency },
+    return this.prisma.achievement.upsert({
+      where: {
+        scope_frequency_userId: {
+          scope,
+          frequency,
+          userId,
+        },
+      },
+      create: { userId, scope, frequency },
+      update: {},
     });
   }
 }
