@@ -1,12 +1,13 @@
 {
+  "trailingSlash": true,
   "rewrites": [
+    {
+      "source": "/compiler-api/api/run-code-sync/",
+      "destination": "https://onlinecompiler.io"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"
-    },
-    {
-      "source": "/compiler-api/:path*",
-      "destination": "https://onlinecompiler.io"
     }
   ]
 }
