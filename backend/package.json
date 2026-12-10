@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/app.ts",
-    "build": "tsc --skipLibCheck --emitDeclarationOnly false || true",
+    "build": "tsc --skipLibCheck --emitDeclarationOnly false && tsc-alias -p tsconfig.json",
     "start": "npx tsc && node dist/app.js",
     "db:sync": "set NODE_ENV=production&& prisma db push"
   },
@@ -34,6 +34,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.1",
     "prisma": "^7.8.0",
+    "tsc-alias": "^1.9.12",
     "typescript": "^7.0.2"
   }
 }
