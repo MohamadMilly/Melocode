@@ -1,10 +1,7 @@
 {
-  "trailingSlash": true,
+  
   "rewrites": [
-    {
-      "source": "/compiler-api/api/run-code-sync/",
-      "destination": "https://api.onlinecompiler.io"
-    },
+   
     {
       "source": "/(.*)",
       "destination": "/index.html"
