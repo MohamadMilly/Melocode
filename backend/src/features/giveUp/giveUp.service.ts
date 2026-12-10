@@ -1,4 +1,5 @@
-import { HttpError } from "../../shared/errors/HttpError.js";
+import { BadRequestError } from "../../shared/errors/categories/BadRequestError.js";
+import { QuizNotFoundError } from "./errors/QuizNotFoundError.js";
 import { quizRepository } from "../../shared/persistence/quiz.repository.js";
 import { giveUpRepository } from "./giveUp.repository.js";
 
@@ -6,29 +7,30 @@ export const giveUpToQuiz = async (
   external_quizId: string,
   userId: number,
 ) => {
-  try {
-    const quiz = await quizRepository.findQuizByExternalId(external_quizId);
-    if (!quiz) {
-      throw new HttpError(404, "لم يتم العثور على هذا الاختبار");
-    }
-
-    const existingCorrectSubmission =
-      await giveUpRepository.findCorrectSubmissionForUser(userId, quiz.id);
-    if (existingCorrectSubmission) {
-      throw new HttpError(400, "لا يمكن الاستسلام عن تمرين محلول مسبقا");
-    }
-
-    return await giveUpRepository.createGiveUp(userId, quiz.id);
-  } catch (err: any) {
-    if (err.code === "P2002") {
-      throw new HttpError(400, "You have already given up to this lesson");
-    }
-    if (err.code === "P2003") {
-      throw new HttpError(
-        500,
-        `Foreign key constraint error: ${err.meta?.field_name ?? "Unknown"} does not exist`,
-      );
-    }
-    throw err;
+  const quiz = await quizRepository.findQuizByExternalId(external_quizId);
+  if (!quiz) {
+    throw new QuizNotFoundError();
   }
+
+  const existingCorrectSubmission =
+    await giveUpRepository.findCorrectSubmissionForUser(userId, quiz.id);
+  if (existingCorrectSubmission) {
+    throw new BadRequestError({
+      code: "CANNOT_GIVE_UP_SOLVED_QUIZ",
+      message: "لا يمكن الاستسلام عن تمرين محلول مسبقا",
+    });
+  }
+
+  const existingGiveUp = await giveUpRepository.findGiveUpForUserAndQuiz(
+    userId,
+    quiz.id,
+  );
+  if (existingGiveUp) {
+    throw new BadRequestError({
+      code: "ALREADY_GIVEN_UP",
+      message: "You have already given up to this lesson",
+    });
+  }
+
+  return giveUpRepository.createGiveUp(userId, quiz.id);
 };

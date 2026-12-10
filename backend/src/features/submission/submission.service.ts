@@ -1,6 +1,7 @@
 import type { QuizSubmissionType, UserQuizOutput } from "@app/types";
 import { eventEmitter } from "../../infrastructure/lib/eventEmitter.js";
-import { HttpError } from "../../shared/errors/HttpError.js";
+import { BadRequestError } from "../../shared/errors/categories/BadRequestError.js";
+import { QuizAnswerNotFoundError } from "../../shared/errors/QuizAnswerNotFoundError.js";
 import { quizRepository } from "../../shared/persistence/quiz.repository.js";
 import { submissionRepository } from "./submission.repository.js";
 import * as submissionDomain from "./submission.domain.js";
@@ -22,7 +23,7 @@ export const createSubmission = async ({
 }) => {
   const quiz = await quizRepository.findQuizByExternalId(external_quizId);
   if (!quiz) {
-    throw new HttpError(404, "لم يتم العثور على إجابة هذا الاختبار.");
+    throw new QuizAnswerNotFoundError();
   }
 
   const quizAnswerId = quiz.id;
@@ -31,16 +32,19 @@ export const createSubmission = async ({
     quizAnswerId,
   );
   if (!submissionDomain.canSubmitAfterGiveUp(Boolean(giveUpForThisQuiz))) {
-    throw new HttpError(
-      400,
-      "لقد استسلمت لهذا الاختبار. لا يمكنك إرسال حلول جديدة.",
-    );
+    throw new BadRequestError({
+      code: "SUBMISSION_AFTER_GIVE_UP",
+      message: "لقد استسلمت لهذا الاختبار. لا يمكنك إرسال حلول جديدة.",
+    });
   }
 
   const testCases =
     await submissionRepository.findTestCasesForQuiz(quizAnswerId);
   if (!submissionDomain.hasTestCases(testCases)) {
-    throw new HttpError(400, "هذا الاختبار لا يحتوي على حالات اختبار. ");
+    throw new BadRequestError({
+      code: "QUIZ_HAS_NO_TEST_CASES",
+      message: "هذا الاختبار لا يحتوي على حالات اختبار. ",
+    });
   }
 
   if (type === "MULTIPLE_CHOICE") {
@@ -51,7 +55,10 @@ export const createSubmission = async ({
     if (
       submissionDomain.isMultipleChoiceAlreadySubmitted(existingSubmissions)
     ) {
-      throw new HttpError(400, "لقد أجبت عن هذا السؤال من قبل.");
+      throw new BadRequestError({
+        code: "QUIZ_ALREADY_SUBMITTED",
+        message: "لقد أجبت عن هذا السؤال من قبل.",
+      });
     }
   }
 

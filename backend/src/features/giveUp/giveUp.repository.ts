@@ -18,6 +18,17 @@ class GiveUpRepository {
     });
   }
 
+  findGiveUpForUserAndQuiz(userId: number, quizAnswerId: number) {
+    return this.prisma.quizGiveUp.findUnique({
+      where: {
+        userId_quizAnswerId: {
+          userId,
+          quizAnswerId,
+        },
+      },
+    });
+  }
+
   createGiveUp(userId: number, quizAnswerId: number) {
     return this.prisma.quizGiveUp.create({
       data: { userId, quizAnswerId },

@@ -12,7 +12,7 @@ import type { Request, Response } from "express";
 import { matchedData } from "express-validator";
 import { sign, verify } from "../../shared/utils/auth/jwt.js";
 import { authService } from "./auth.service.js";
-
+import { UnauthorizedError } from "@/shared/errors/categories/UnauthorizedError.js";
 export const register = async (
   req: Request<{}, unknown, RegisterRequestBody>,
   res: Response<RegisterResponseBody>,
@@ -76,9 +76,12 @@ export const refreshToken = async (
   const payload = verify<UserJwtPayload>(token);
 
   if (payload.tokenType !== "refresh") {
-    res.status(401).json({
-      message: "Use RefreshToken to refresh the access token.",
-    });
+    res.status(401).json(
+      new UnauthorizedError({
+        code: "INVALID_TOKEN",
+        message: "Invalid token , please use the valid refresh token or login",
+      }),
+    );
     return;
   }
   const { exp, iat, tokenType, ...cleanPayLoad } = payload;

@@ -1,4 +1,4 @@
-import { HttpError } from "../../shared/errors/HttpError.js";
+import { ForbiddenError } from "../../shared/errors/categories/ForbiddenError.js";
 import { hasCompletedAllQuizzes } from "../../shared/domains/quizCompletion.domain.js";
 import {
   giveGuestLesson,
@@ -7,12 +7,13 @@ import {
 import { activeOrderRepository } from "../../shared/persistence/activeOrder.repository.js";
 import { lessonRepository } from "./lesson.repository.js";
 import { canGuestAccessLesson } from "./lesson.domain.js";
+import { LessonNotFoundError } from "./errors/LessonNotFoundError.js";
 
 export const getUserLesson = async (userId: number, slug: string) => {
   const lesson = await lessonRepository.findLessonWithModule(slug);
 
   if (!lesson) {
-    throw new HttpError(404, `Lesson path not found for slug: ${slug}`);
+    throw new LessonNotFoundError(`Lesson path not found for slug: ${slug}`);
   }
 
   const pathId = lesson.module.pathId;
@@ -47,14 +48,15 @@ export const getGuestLesson = async (slug: string) => {
   const lesson = await lessonRepository.findLessonWithModuleAndPath(slug);
 
   if (!lesson) {
-    throw new HttpError(404, "Lesson is not found.");
+    throw new LessonNotFoundError();
   }
 
   if (!canGuestAccessLesson(lesson)) {
-    throw new HttpError(
-      403,
-      "It is not alloweed to access this lesson. Please sign up or log in to access this lesson.",
-    );
+    throw new ForbiddenError({
+      code: "LESSON_ACCESS_FORBIDDEN",
+      message:
+        "It is not alloweed to access this lesson. Please sign up or log in to access this lesson.",
+    });
   }
 
   const guestLesson = giveGuestLesson(lesson);

@@ -1,5 +1,5 @@
 import { UserJwtPayload } from "@app/types";
-import { HttpError } from "../../shared/errors/HttpError.js";
+import { UnauthorizedError } from "../../shared/errors/categories/UnauthorizedError.js";
 
 import { verify } from "../../shared/utils/auth/jwt.js";
 
@@ -19,7 +19,10 @@ export function getVerifyTokenMiddleware({
     try {
       const token = req.token;
       if (!token && !isOptional) {
-        throw new HttpError(401, "Authentication token required");
+        throw new UnauthorizedError({
+          code: "UNAUTHORIZED",
+          message: "Authentication token required",
+        });
       }
       if (token) {
         const authData = verify<UserJwtPayload>(token);

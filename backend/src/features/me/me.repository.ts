@@ -12,7 +12,7 @@ export class MeRepository {
       include: { profile: true },
     });
   }
-
+  
   findAchievements(userId: number) {
     return this.prisma.achievement.findMany({
       where: { userId },

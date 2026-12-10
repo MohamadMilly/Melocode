@@ -1,5 +1,5 @@
 import { ExtendedLesson } from "@app/types";
-import { HttpError } from "../errors/HttpError.js";
+import { NotFoundError } from "../errors/categories/NotFoundError.js";
 
 export const extractLessonWithNeighbors = (
   allLessonsWithStatuses: ExtendedLesson[],
@@ -10,7 +10,10 @@ export const extractLessonWithNeighbors = (
   );
 
   if (currentLessonIndex === -1) {
-    throw new HttpError(404, "Lesson is not found.");
+    throw new NotFoundError({
+      code: "LESSON_NOT_FOUND",
+      message: "Lesson is not found.",
+    });
   }
 
   const currentLessonWithStatus = allLessonsWithStatuses[currentLessonIndex];

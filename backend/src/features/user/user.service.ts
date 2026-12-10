@@ -3,8 +3,7 @@ import type {
   LeaderboardSortOrder,
   User,
 } from "@app/types";
-import { HttpError } from "../../shared/errors/HttpError.js";
-import { UserNotFound } from "../../shared/errors/UserNotFound.js";
+import { BadRequestError } from "../../shared/errors/categories/BadRequestError.js";
 import {
   parseLeaderboardSortOrder,
   sortUsersByStreak,
@@ -12,13 +11,17 @@ import {
 } from "./user.domain.js";
 import type { GetUserProgressDto, GetUsersDto } from "./user.dto.js";
 import { userRepository, type UserRepository } from "./user.repository.js";
+import { UserNotFoundError } from "./errors/UserNotFoundError.js";
 
 export function createUserService(repository: UserRepository) {
   return {
     getUsers: async ({ sortBy }: GetUsersDto) => {
       const sortOrder = parseLeaderboardSortOrder(sortBy);
       if (!sortOrder) {
-        throw new HttpError(400, "Unknown query param.");
+        throw new BadRequestError({
+          code: "UNKNOWN_QUERY_PARAM",
+          message: "Unknown query param.",
+        });
       }
 
       if (sortOrder.metric === "progress") {
@@ -46,7 +49,7 @@ export function createUserService(repository: UserRepository) {
     findUserByUsername: async (username: string): Promise<User> => {
       const user = await repository.getUserByUsername(username);
       if (!user) {
-        throw new UserNotFound(username);
+        throw new UserNotFoundError(username);
       }
       return user;
     },
@@ -56,7 +59,7 @@ export function createUserService(repository: UserRepository) {
     ): Promise<number | null> => {
       const user = await repository.findUserById(userId);
       if (!user) {
-        throw new UserNotFound(userId);
+        throw new UserNotFoundError(userId);
       }
 
       if (user.streak <= user.bestStreak) {

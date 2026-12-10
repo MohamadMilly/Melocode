@@ -1,6 +1,6 @@
 import "dotenv/config";
 import jwt, { SignOptions, VerifyOptions, JwtPayload } from "jsonwebtoken";
-import { HttpError } from "../../errors/HttpError.js";
+import { UnauthorizedError } from "../../errors/categories/UnauthorizedError.js";
 
 const SECRET_KEY = process.env.SECRET_KEY as string;
 
@@ -35,6 +35,9 @@ export function verify<T extends object = Record<string, unknown>>(
   } catch (error) {
     const message =
       error instanceof Error ? error.message : "Token invalid or expired";
-    throw new HttpError(401, `Unauthorized: ${message}`);
+    throw new UnauthorizedError({
+      code: "UNAUTHORIZED",
+      message: `Unauthorized: ${message}`,
+    });
   }
 }

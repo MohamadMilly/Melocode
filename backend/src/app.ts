@@ -2,7 +2,7 @@ import express from "express";
 import type { Express, NextFunction, Request, Response } from "express";
 import "dotenv/config";
 import cors from "cors";
-import { HttpError } from "./shared/errors/HttpError.js";
+import { NotFoundError } from "./shared/errors/categories/NotFoundError.js";
 import { createServer } from "node:http";
 
 import { features, registerFeatures } from "./features/index.js";
@@ -46,7 +46,10 @@ app.get("/health", (req: Request, res: Response<{ health: "ok" }>) => {
 });
 
 app.use((req: Request, res: Response, next: NextFunction) => {
-  const routeError = new HttpError(404, "Route is not found.");
+  const routeError = new NotFoundError({
+    code: "ROUTE_NOT_FOUND",
+    message: "Route not found",
+  });
   next(routeError);
 });
 
@@ -62,18 +65,19 @@ app.use(
     if (!status) {
       status = 500;
     }
-    if (!message) {
-      message = "Unexpected server error has occured";
-    }
 
-    console.log(err.stack);
+    console.log(err);
 
-    res.status(status).json({
-      message: message,
-      ...(process.env.NODE_ENV === "development" ? { stack: err.stack } : {}),
-    });
+    const errorData = {
+      ...err,
+      message: err.isOperational ? message : "Internal Server Error",
+      stack: process.env.NODE_ENV === "production" ? undefined : err.stack,
+    };
+
+    res.status(status).json(errorData);
   },
 );
+
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {
   console.log("Server is running on port: ", PORT);
