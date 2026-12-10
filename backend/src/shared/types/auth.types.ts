@@ -4,13 +4,13 @@ import type {
 } from "@app/types";
 import type { Request } from "express";
 
-export interface AuthenticatedRequest<
+export type AuthenticatedRequest<
   Params = any,
   ResBody = any,
   ReqBody = any,
   ReqQuery = any,
-> extends Request<Params, ResBody, ReqBody, ReqQuery> {
+> = Request<Params, ResBody, ReqBody, ReqQuery> & {
   token?: string;
   currentUser?: UserJwtPayload;
   authStatus?: AuthStatus;
-}
+};

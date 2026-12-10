@@ -1,6 +1,6 @@
 import type {
   GetUserProgressResponse,
-  GetUsersReponse,
+  GetUsersResponse,
   LeaderboardSortOrder,
 } from "@app/types";
 import type { Request, Response } from "express";
@@ -20,7 +20,7 @@ export const getUserLessonProgresses = async (
 
 export const getUsers = async (
   req: Request<{}, unknown, {}, { sortBy?: LeaderboardSortOrder }>,
-  res: Response<GetUsersReponse>,
+  res: Response<GetUsersResponse>,
 ) => {
   const input: GetUsersDto = {
     sortBy: req.query.sortBy ?? "-progress",
