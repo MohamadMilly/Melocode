@@ -31,7 +31,7 @@ export function useLesson(slug: string | undefined) {
       toast.error(`فشل في جلب معلومات و تقدم الدرس: ${getErrorMessage(error)}`);
     }
   }, [error]);
-
+  
   const progress = (data?.progress ?? null) as UserLessonProgress | null;
   const hasCompletedAllQuizzes = data?.hasCompletedAllQuizzes ?? false;
   const lesson = data?.lesson ?? null;

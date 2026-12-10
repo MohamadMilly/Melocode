@@ -3,6 +3,7 @@ import { Heading, type HeadingProps } from "@radix-ui/themes";
 export function LessonSectionHeading({ children, ...props }: HeadingProps) {
   return (
     <Heading
+      dir="auto"
       tabIndex={0}
       {...props}
       size={"6"}

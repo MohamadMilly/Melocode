@@ -1,4 +1,4 @@
-import { Box, Button, Tabs } from "@radix-ui/themes";
+import { Button, Flex, Tabs } from "@radix-ui/themes";
 import { Quiz } from "./Quiz";
 import { useMyLessonSubmissions } from "../../hooks/api/me/useLessonQuizzesSubmissions";
 import { QuizSkeleton } from "./skeleton/QuizSkeleton";
@@ -7,7 +7,6 @@ import { useCallback, useState } from "react";
 import { Expand, Shrink } from "lucide-react";
 import type { QuizData } from "../../shared/types/Quiz.types";
 import type { QuizSubmission } from "@app/types";
-import { useMathJax } from "../../hooks/utils/useMathJax";
 
 export function QuizzesTabs({
   quizzes,
@@ -20,7 +19,7 @@ export function QuizzesTabs({
   const { submissionsData, isLoading: isLoadingSubmissions } =
     useMyLessonSubmissions(slug);
   const [currentQuiz, setCurrentQuiz] = useState<string>("التمرين-1");
- 
+
   const { giveUpsData } = useLessonQuizzesGiveUps(slug);
 
   const quizzesCount = quizzes.length;
@@ -43,7 +42,7 @@ export function QuizzesTabs({
   const onValueChange = (value: string) => setCurrentQuiz(value);
   return (
     <Tabs.Root
-      className={`overflow-hidden rounded-2xl border border-[var(--gray-6)] bg-[var(--gray-1)] shadow-sm ${expanded ? "fixed inset-0 z-9999 flex h-screen flex-col rounded-none border-0 shadow-none" : ""}`}
+      className={`overflow-hidden flex flex-col rounded-2xl border border-[var(--gray-6)] bg-[var(--gray-1)] shadow-sm ${expanded ? "fixed inset-0 z-9999 flex h-screen flex-col rounded-none border-0 shadow-none" : ""}`}
       value={currentQuiz}
       onValueChange={onValueChange}
     >
@@ -77,12 +76,16 @@ export function QuizzesTabs({
         </div>
       </Tabs.List>
 
-      <Box
-        className={
-          expanded
-            ? "min-h-0 flex-1 overflow-y-auto px-3 pb-3 pt-4 overflow-hidden"
-            : "px-1 md:px-3 pb-3 pt-4 overflow-hidden"
-        }
+      <Flex
+        direction="column"
+        className={`
+          min-h-0 flex-1 overflow-hidden
+          ${
+            expanded
+              ? "px-3 pb-3 pt-4"
+              : "px-1 md:px-3 pb-3 pt-4 overflow-hidden"
+          }
+        `}
       >
         {isLoadingSubmissions ? (
           <QuizSkeleton name="التمرين-1" />
@@ -120,7 +123,7 @@ export function QuizzesTabs({
             );
           })
         )}
-      </Box>
+      </Flex>
     </Tabs.Root>
   );
 }

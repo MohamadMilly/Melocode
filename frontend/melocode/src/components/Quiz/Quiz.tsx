@@ -12,8 +12,6 @@ import type { QuizData } from "../../shared/types/Quiz.types";
 import { QuizProvider } from "../../providers/QuizProvider";
 import { QuizControls } from "./QuizControls";
 
-import { MathJax } from "better-react-mathjax";
-
 type QuizProps = {
   name: string;
   quiz: QuizData;
@@ -43,7 +41,7 @@ export function Quiz({
   const [userAnswer, setUserAnswer] = useState<string>(
     initialStarterCode ?? "",
   );
-  
+
   const hasCorrectSubmission = submission?.isCorrect ?? false;
   const hasGivenUp = !!giveUpData;
   const isQuizCompleted = hasCorrectSubmission || hasGivenUp;
@@ -61,73 +59,81 @@ export function Quiz({
   }, []);
 
   return (
-    <MathJax dynamic>
-      <QuizProvider
-        handleAnswerChange={handleAnswerChange}
-        userAnswer={userAnswer}
-        submission={submission}
+    <QuizProvider
+      handleAnswerChange={handleAnswerChange}
+      userAnswer={userAnswer}
+      submission={submission}
+    > 
+      <Tabs.Content
+        value={name}
+        className={`min-h-0 flex-1 rounded-2xl bg-[var(--gray-1)] p-1 data-[state=active]:animate-slideRight
+          ${
+            expanded
+              ? "grid h-full grid-cols-[400px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-4 overflow-hidden p-4"
+              : ""
+          }`}
       >
-        <Tabs.Content
-          value={name}
-          className={`rounded-2xl data-[state=active]:animate-slideRight bg-[var(--gray-1)] p-1 ${expanded ? "grid grid-cols-[400px_1fr] gap-4 overflow-y-auto no-scrollbar p-4" : ""}`}
+        <Flex
+          direction={"column"}
+          align={"stretch"}
+          gap={"3"}
+          mb={"3"}
+          className={`order-2 min-h-0 ${
+            expanded ? "col-start-2 col-end-3 overflow-y-auto" : ""
+          }`}
         >
-          <Flex
-            direction={"column"}
-            align={"stretch"}
-            gap={"3"}
-            mb={"3"}
-            className={`order-2 ${expanded ? "col-start-2 col-end-3" : ""}`}
-          >
-            {submission && !expanded && (
-              <SubmissionStatusBanner
-                hasCorrectSubmission={hasCorrectSubmission}
-              />
-            )}
-            <Flex gap={"2"} wrap={"wrap"} align={"center"} justify={"end"}>
-              <QuizTypeBadge badge={quiz.badge} />
-              <QuizLevelBadge level={quiz.level} />
-            </Flex>
-            <div className="rounded-xl border border-[var(--gray-6)] bg-[var(--gray-2)] p-3">
-              <QuizQuestion
-                questionItems={questionItems}
-                editorDisabled={hasGivenUp}
-              />
-            </div>
+          {submission && !expanded && (
+            <SubmissionStatusBanner
+              hasCorrectSubmission={hasCorrectSubmission}
+            />
+          )}
+          <Flex gap={"2"} wrap={"wrap"} align={"center"} justify={"end"}>
+            <QuizTypeBadge badge={quiz.badge} />
+            <QuizLevelBadge level={quiz.level} />
           </Flex>
+          <div className="rounded-xl border border-[var(--gray-6)] bg-[var(--gray-2)] p-3">
+            <QuizQuestion
+              questionItems={questionItems}
+              editorDisabled={hasGivenUp}
+            />
+          </div>
+        </Flex>
 
-          <Flex
-            className={`order-1 ${expanded ? "col-start-1 col-end-2" : ""}`}
-            direction={"column"}
-            gap={"3"}
-            align={"stretch"}
-          >
-            {submission && expanded && (
-              <SubmissionStatusBanner
-                hasCorrectSubmission={hasCorrectSubmission}
-              />
-            )}
-            {hasGivenUp && (
-              <Text className="rounded-lg border border-[var(--red-6)] bg-[var(--red-2)] px-3 py-2 text-sm text-[var(--red-11)]">
-                تم الاستسلام عن هذا التمرين
-              </Text>
-            )}
-            {user ? (
-              <QuizControls
-                hasAnswer={!!userAnswer}
-                quiz={quiz}
-                slug={slug}
-                hasGivenUp={hasGivenUp}
-                isSolutionVisible={isSolutionVisible}
-                onToggleSolution={handleToggleSolution}
-                goNext={goNext}
-              />
-            ) : (
-              <Text dir="auto">سجل الدخول أو أنشئ حساب لتتمكن من الإجابة.</Text>
-            )}
-            {isSolutionVisible && <QuizSolution quizId={quizId} />}
-          </Flex>
-        </Tabs.Content>
-      </QuizProvider>
-    </MathJax>
+        <Flex
+          className={`order-1 min-h-0 ${
+            expanded ? "col-start-1 col-end-2 overflow-y-auto" : ""
+          }`}
+          direction={"column"}
+          gap={"3"}
+          align={"stretch"}
+        >
+          {submission && expanded && (
+            <SubmissionStatusBanner
+              hasCorrectSubmission={hasCorrectSubmission}
+            />
+          )}
+          {hasGivenUp && (
+            <Text className="rounded-lg border border-[var(--red-6)] bg-[var(--red-2)] px-3 py-2 text-sm text-[var(--red-11)]">
+              تم الاستسلام عن هذا التمرين
+            </Text>
+          )}
+          {user ? (
+            <QuizControls
+              hasAnswer={!!userAnswer}
+              quiz={quiz}
+              slug={slug}
+              hasGivenUp={hasGivenUp}
+              isSolutionVisible={isSolutionVisible}
+              onToggleSolution={handleToggleSolution}
+              goNext={goNext}
+            />
+          ) : (
+            <Text dir="auto">سجل الدخول أو أنشئ حساب لتتمكن من الإجابة.</Text>
+          )}
+
+          {isSolutionVisible && <QuizSolution quizId={quizId} />}
+        </Flex>
+      </Tabs.Content>
+    </QuizProvider>
   );
 }

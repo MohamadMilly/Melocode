@@ -9,8 +9,8 @@ export type UserLessonProgress = {
 export type GetLessonResponse = {
   hasCompletedAllQuizzes: boolean;
   progress: UserLessonProgress | null;
-  previousLesson: ExtendedLesson | Lesson | null;
-  nextLesson: ExtendedLesson | Lesson | null;
+  previousLesson: ExtendedLesson | null;
+  nextLesson: ExtendedLesson | null;
   lesson: ExtendedLesson;
 };
 
@@ -148,7 +148,11 @@ export type UserQuizOutput = {
 };
 
 export interface ResponseError {
+  code: string;
   message: string;
+  status: number;
+  isOperational: boolean;
+  name?: string;
 }
 
 export type serverFormError = {
@@ -259,7 +263,7 @@ export type SortMetric = "submissions" | "progress" | "streak";
 
 export type LeaderboardSortOrder = `${SortDirection}${SortMetric}`;
 
-export interface GetUsersReponse {
+export interface GetUsersResponse {
   users: LeaderBoardUser[];
 }
 

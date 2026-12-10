@@ -12,6 +12,12 @@ export type QuizQuestion = {
   items: QuizQuestionItem[];
 };
 
+export type QuizTestCaseResult = {
+  testCaseId: number;
+  input: string;
+  userOutput: string | null;
+};
+
 export type QuizLevelType = "easy" | "hard" | "medium";
 
 export type QuizBadgeType =

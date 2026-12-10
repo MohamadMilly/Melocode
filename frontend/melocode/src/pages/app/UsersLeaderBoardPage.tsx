@@ -12,6 +12,7 @@ import type {
   SortDirection,
   SortMetric,
 } from "@app/types";
+import { ErrorElement } from "../../components/ui/ErrorElement";
 
 export function UsersLeaderBoardPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -72,7 +73,7 @@ export function UsersLeaderBoardPage() {
             }
           />
           {error ? (
-            <Text color="red">تعذر تحميل لوحة المتصدرين.</Text>
+            <ErrorElement axiosError={error} />
           ) : (
             <UserList
               users={users as LeaderBoardUser[]}

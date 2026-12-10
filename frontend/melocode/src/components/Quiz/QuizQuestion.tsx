@@ -13,26 +13,19 @@ const QuizEditor = lazy(() =>
 type QuizQuestionProps = {
   questionItems: QuizQuestionItem[];
   editorDisabled: boolean;
- 
 };
 
 export function QuizQuestion({
   questionItems,
   editorDisabled,
-
 }: QuizQuestionProps) {
-  
   return (
     <>
       {Array.isArray(questionItems) &&
         questionItems.map((quiz) => {
           switch (quiz.type) {
             case "text":
-              return (
-                <Text dir="auto" as={"p"}>
-                  {quiz.content}
-                </Text>
-              );
+              return <Text as={"p"}>{quiz.content}</Text>;
             case "code":
               return (
                 <Suspense
@@ -43,7 +36,6 @@ export function QuizQuestion({
                   <QuizEditor
                     disabled={editorDisabled || !quiz.isInteractive}
                     language={quiz.language}
-                   
                   />
                 </Suspense>
               );

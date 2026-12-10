@@ -1,18 +1,28 @@
 import { useMutation } from "@tanstack/react-query";
+import { useState } from "react";
 import { useQuizTestCase } from "./useQuizTestCases";
 import { useRunCode } from "../online-compiler/useRunCode";
 import { useSubmitQuizAnswer } from "./useSubmitQuizAnswer";
-import type { QuizSubmission, ResponseError } from "@app/types";
+import type {
+  QuizSubmission,
+  QuizTestCase,
+  ResponseError,
+  UserQuizOutput,
+} from "@app/types";
 import { AxiosError } from "axios";
 import { extractFunctionsNames } from "../../../shared/utils/extractFunctionsNames";
 import type { Language } from "../../../shared/types/languages.types";
 import { templates } from "../../../code_templates";
+import type { QuizTestCaseResult } from "../../../shared/types/Quiz.types";
 
 export function useCheckCodeAnswer(
   quizId: string,
   slug: string,
   language: Language = "javascript",
 ) {
+  const [testCaseResults, setTestCaseResults] = useState<QuizTestCaseResult[]>(
+    [],
+  );
   const {
     refetch: fetchTestCases,
     isLoading: areTestCasesLoading,
@@ -30,11 +40,13 @@ export function useCheckCodeAnswer(
     isPending: isAnswerBeingSubmitted,
     error: submissionError,
   } = useSubmitQuizAnswer();
+
   const checkAnswer = async ({ code }: { code: string }) => {
     if (!quizId) return;
+    setTestCaseResults([]);
     const response = await fetchTestCases();
-    const testCases = response.data?.testCases;
-
+    const testCases: Omit<QuizTestCase, "output">[] =
+      response.data?.testCases ?? [];
     const functionNamesMatches = extractFunctionsNames(code, language);
 
     const functionToBeTestedName =
@@ -55,7 +67,21 @@ export function useCheckCodeAnswer(
     const runCodeOutput = await run({ code: codeToRun, language: language });
     if (runCodeOutput.status === "success") {
       // there is no compile/execustion errors
-      const userOutputs = JSON.parse(runCodeOutput.output);
+      const userOutputs: UserQuizOutput[] = JSON.parse(runCodeOutput.output);
+      const userOutputByTestCaseId = new Map(
+        userOutputs.map(({ testCaseId, output }) => [
+          Number(testCaseId),
+          output,
+        ]),
+      );
+      setTestCaseResults(
+        testCases.map((testCase) => ({
+          testCaseId: testCase.id,
+          input: testCase.input,
+          userOutput: userOutputByTestCaseId.get(testCase.id) ?? null,
+        })),
+      );
+
       const { submission } = await submitAnswer({
         language: language,
         content: currentCode,
@@ -89,7 +115,7 @@ export function useCheckCodeAnswer(
     testCasesFetchError,
     isRunningPending,
     runCodeError,
-
     isAnswerBeingSubmitted,
+    testCaseResults,
   };
 }

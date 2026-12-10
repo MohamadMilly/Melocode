@@ -27,7 +27,7 @@ export function useLogin() {
 
   return useMutation<
     LoginResponseBody,
-    AxiosError<{ errors: serverFormError[] } | ResponseError>,
+    AxiosError<ResponseError>,
     LoginRequestBody
   >({
     mutationFn: login,

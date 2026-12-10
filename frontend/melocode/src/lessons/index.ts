@@ -70,6 +70,10 @@ const paths: Record<string, { path: string; file: string }> = {
     path: "./cpp/cpp_basics",
     file: "introduction-to-cpp-development.mdx",
   },
+  "cpp-code-anatomy": {
+    path: "./cpp/cpp_basics",
+    file: "cpp-code-anatomy.mdx",
+  },
 };
 
 type LessonModule = {
@@ -89,11 +93,16 @@ const cache = new Map<string, Promise<LessonModule>>();
 
 export function getLesson(
   slug: string,
-): Promise<LessonModule | undefined> | undefined {
+): Promise<LessonModule | undefined> {
+
   if (cache.has(slug)) {
-    return cache.get(slug);
+   const modulePromise = cache.get(slug);
+   if(modulePromise) {
+    return modulePromise;
+   }
   }
   const pathData = paths[slug];
+
   if (!pathData) {
     return Promise.resolve(undefined);
   }

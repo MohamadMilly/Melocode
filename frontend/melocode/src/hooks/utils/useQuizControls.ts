@@ -89,6 +89,7 @@ export function useQuizControls({
       isRunningPending: codeCheck.isRunningPending,
       isSubmitting,
     },
+    testCaseResults: codeCheck.testCaseResults,
     errors: {
       runCode: codeCheck.runCodeError,
       testCasesFetch: codeCheck.testCasesFetchError,

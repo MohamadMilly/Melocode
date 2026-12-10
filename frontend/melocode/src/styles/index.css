@@ -129,6 +129,12 @@
     unicode-bidi: isolate;
     overflow-x: auto;
   }
+
+  code,
+  mark,
+  span {
+    unicode-bidi: isolate !important;
+  }
 }
 
 @layer utilities {

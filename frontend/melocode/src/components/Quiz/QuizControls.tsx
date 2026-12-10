@@ -5,6 +5,7 @@ import { GiveUpAlertDialog } from "./GiveUpAlertDialog";
 import { SubmissionFeedback } from "./QuizSubmissionFeedback";
 import { useQuizControls } from "../../hooks/utils/useQuizControls";
 import { getSubmitButtonLabel } from "../../shared/utils/getSubmitButtonLabel";
+import { TestCaseResultsPanel } from "./TestCaseResultsPanel";
 
 type QuizControlsProps = {
   quiz: QuizData;
@@ -33,6 +34,7 @@ export function QuizControls({
     isQuizCompleted,
     statusFlags,
     errors,
+    testCaseResults,
     handleSubmit,
     handleGiveUp,
   } = useQuizControls({
@@ -77,6 +79,8 @@ export function QuizControls({
           disabled={isQuizCompleted}
         />
       </Flex>
+
+      <TestCaseResultsPanel results={testCaseResults} />
     </>
   );
 }

@@ -10,29 +10,47 @@ export function getCppToRunCode({
   functionToBeTestedName: string;
 }) {
   const cStyleTestCases = testCases
-    ? testCases.map((tc) => `  {"${tc.id}", "${tc.input}"}`).join(",\n")
-    : [];
+    ? testCases
+        .map(
+          (tc) =>
+            `  {${JSON.stringify(String(tc.id))}, ${JSON.stringify(String(tc.input ?? ""))}}`,
+        )
+        .join(",\n")
+    : "";
 
-  return `${currentCode}
+  const isMainTest =
+    functionToBeTestedName === "main" || functionToBeTestedName === "user_main";
 
-// --- Test Runner Harness ---
+  return `
 #include <iostream>
 #include <string>
 #include <vector>
 #include <sstream>
-#include <any>
 #include <type_traits>
 #include <bitset>
 #include <tuple>
+#include <optional>
+#include <iomanip>
 
+#define main user_main
+
+${currentCode}
+
+#undef main
+
+// --- Test Runner Harness ---
 struct TestCase {
     std::string id;
     std::string input;
 };
 
-// Exact matching logic to JavaScript's split("_").map(...)
-std::vector<std::any> parseArgs(const std::string& input) {
-    std::vector<std::any> args;
+struct ParsedToken {
+    std::string raw;
+    std::optional<double> numeric;
+};
+
+std::vector<ParsedToken> parseArgs(const std::string& input) {
+    std::vector<ParsedToken> args;
     if (input.empty()) return args;
 
     std::stringstream ss(input);
@@ -41,27 +59,55 @@ std::vector<std::any> parseArgs(const std::string& input) {
         std::stringstream converter(token);
         double numericValue;
         if (converter >> numericValue && converter.eof()) {
-            args.push_back(numericValue);
+            args.push_back({token, numericValue});
         } else {
-            args.push_back(token);
+            args.push_back({token, std::nullopt});
         }
     }
     return args;
 }
 
-// Custom type trait to detect std::bitset types for JSON output formatting
 template <typename T>
 struct clog_is_bitset : std::false_type {};
 
 template <size_t N>
 struct clog_is_bitset<std::bitset<N>> : std::true_type {};
 
+std::string escapeJsonString(const std::string& str) {
+    std::ostringstream oss;
+    for (unsigned char c : str) {
+        switch (c) {
+            case '"':  oss << "\\\\\\""; break;
+            case '\\\\': oss << "\\\\\\\\"; break;
+            case '\\b': oss << "\\\\b"; break;
+            case '\\f': oss << "\\\\f"; break;
+            case '\\n': oss << "\\\\n"; break;
+            case '\\r': oss << "\\\\r"; break;
+            case '\\t': oss << "\\\\t"; break;
+            default:
+                if (c < 0x20) {
+                    oss << "\\\\u" << std::hex << std::setw(4) << std::setfill('0') << static_cast<int>(c);
+                } else {
+                    oss << c;
+                }
+        }
+    }
+    return oss.str();
+}
+
 template <typename T>
 std::string formatJsonValue(const T& val) {
+    using DecayedT = std::decay_t<T>;
     std::stringstream ss;
-    if constexpr (std::is_same_v<T, std::string> || std::is_same_v<T, const char*>) {
-        ss << "\\"" << val << "\\"";
-    } else if constexpr (clog_is_bitset<T>::value) {
+    if constexpr (std::is_same_v<DecayedT, std::string>) {
+        ss << "\\"" << escapeJsonString(val) << "\\"";
+    } else if constexpr (std::is_same_v<DecayedT, const char*> || std::is_same_v<DecayedT, char*>) {
+        ss << (val ? "\\"" + escapeJsonString(val) + "\\"" : "null");
+    } else if constexpr (std::is_same_v<DecayedT, bool>) {
+        ss << (val ? "true" : "false");
+    } else if constexpr (std::is_same_v<DecayedT, char>) {
+        ss << "\\"" << escapeJsonString(std::string(1, val)) << "\\"";
+    } else if constexpr (clog_is_bitset<DecayedT>::value) {
         ss << "\\"" << val.to_string() << "\\"";
     } else {
         ss << val;
@@ -69,40 +115,50 @@ std::string formatJsonValue(const T& val) {
     return ss.str();
 }
 
-// A bulletproof type-casting extractor that prevents std::bad_any_cast exceptions
 template <typename TargetType>
-TargetType safeCastAny(const std::any& a) {
-    if (a.type() == typeid(double)) {
-        return static_cast<TargetType>(std::any_cast<double>(a));
-    } else if (a.type() == typeid(int)) {
-        return static_cast<TargetType>(std::any_cast<int>(a));
-    } else if (a.type() == typeid(unsigned int)) {
-        return static_cast<TargetType>(std::any_cast<unsigned int>(a));
-    } else if (a.type() == typeid(std::string)) {
-        if constexpr (std::is_same_v<TargetType, std::string>) {
-            return std::any_cast<std::string>(a);
+TargetType safeCastToken(const ParsedToken& token) {
+    static_assert(!std::is_pointer_v<TargetType>,
+        "Pointer parameters (e.g. int*, char*, or C-style arrays) are not supported by the automatic test runner.");
+
+    if constexpr (std::is_same_v<TargetType, bool>) {
+        if (token.raw == "true" || token.raw == "1") return true;
+        if (token.raw == "false" || token.raw == "0") return false;
+        return token.numeric.has_value() ? (*token.numeric != 0.0) : false;
+    } else if constexpr (std::is_same_v<TargetType, char>) {
+        return token.raw.empty() ? '\\0' : token.raw[0];
+    } else if constexpr (std::is_arithmetic_v<TargetType>) {
+        if (token.numeric.has_value()) {
+            return static_cast<TargetType>(*token.numeric);
         }
+        return TargetType{};
+    } else if constexpr (std::is_same_v<TargetType, std::string>) {
+        return token.raw;
+    } else {
+        return TargetType{};
     }
-    return TargetType{}; // Safe default fallback
 }
 
-// C++ Dynamic Spread Operator (...args) Equivalent wrapper
 template <typename Ret, typename... Args, size_t... Is>
-Ret invokeHelper(Ret(*func)(Args...), const std::vector<std::any>& args, std::index_sequence<Is...>) {
-    return func(safeCastAny<typename std::decay<Args>::type>(args[Is])...);
+auto invokeHelper(Ret(*func)(Args...), const std::vector<ParsedToken>& args, std::index_sequence<Is...>) {
+    auto boundArgs = std::make_tuple(safeCastToken<std::decay_t<Args>>(args[Is])...);
+    if constexpr (std::is_void_v<Ret>) {
+        func(std::get<Is>(boundArgs)...);
+        return std::string("null");
+    } else {
+        return formatJsonValue(func(std::get<Is>(boundArgs)...));
+    }
 }
 
 template <typename Ret, typename... Args>
-std::string dynamicSpreadInvoke(Ret(*func)(Args...), const std::vector<std::any>& args) {
+std::string dynamicSpreadInvoke(Ret(*func)(Args...), const std::vector<ParsedToken>& args) {
     if (args.size() < sizeof...(Args)) return "null";
-    auto output = invokeHelper(func, args, std::make_index_sequence<sizeof...(Args)>{});
-    return formatJsonValue(output);
+    return invokeHelper(func, args, std::make_index_sequence<sizeof...(Args)>{});
 }
 
 int main() {
-    // Equivalent of console.log = () => {} to avoid cluttering stdout
     std::stringstream noiseBuffer;
     std::streambuf* oldCoutBuffer = std::cout.rdbuf(noiseBuffer.rdbuf());
+    std::streambuf* oldCinBuffer = std::cin.rdbuf();
 
     std::vector<TestCase> testCases = {
 ${cStyleTestCases}
@@ -113,14 +169,23 @@ ${cStyleTestCases}
     
     for (size_t i = 0; i < testCases.size(); ++i) {
         const auto& testCase = testCases[i];
-        resultsJson << "{\\"testCaseId\\":\\"" << testCase.id << "\\",\\"output\\":";
+        resultsJson << "{\\"testCaseId\\":\\"" << escapeJsonString(testCase.id) << "\\",\\"output\\":";
+
+        noiseBuffer.str("");
+        noiseBuffer.clear();
         
         try {
-            std::vector<std::any> args = parseArgs(testCase.input);
             ${
-              functionToBeTestedName
-                ? `resultsJson << dynamicSpreadInvoke(&::${functionToBeTestedName}, args);`
-                : `resultsJson << "null";`
+              isMainTest
+                ? `std::stringstream inputBuffer(testCase.input);
+            std::cin.rdbuf(inputBuffer.rdbuf());
+            user_main();
+            std::cout.flush();
+            resultsJson << formatJsonValue(noiseBuffer.str());`
+                : functionToBeTestedName
+                  ? `std::vector<ParsedToken> args = parseArgs(testCase.input);
+            resultsJson << dynamicSpreadInvoke(&::${functionToBeTestedName}, args);`
+                  : `resultsJson << "null";`
             }
         } catch (...) {
             resultsJson << "null";
@@ -134,7 +199,7 @@ ${cStyleTestCases}
     
     resultsJson << "]";
 
-    // Equivalent of originalLog() - restores output stream and returns the formatted string
+    std::cin.rdbuf(oldCinBuffer);
     std::cout.rdbuf(oldCoutBuffer);
     std::cout << resultsJson.str() << std::endl;
 

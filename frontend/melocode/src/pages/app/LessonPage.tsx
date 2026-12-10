@@ -16,16 +16,16 @@ import { PageMain } from "../../components/layout/PageMain";
 import { use } from "react";
 import { MathJax, MathJaxContext } from "better-react-mathjax";
 import { mathJaxConfig } from "../../shared/constants/mathjax.constants";
+
 export function LessonPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
 
   const { mutate: completeLesson, isPending: isCompleting } =
     useCompleteLesson();
+  
   const { user } = useAuth();
-
-  const lesson = slug ? use(getLesson(slug)) : null;
-
+  
   const {
     lesson: lessonMetaData,
     progress,
@@ -33,17 +33,21 @@ export function LessonPage() {
     previousLesson,
     nextLesson,
     isLoading: isProgressLoading,
-  } = useLesson(lesson ? lesson.frontmatter.slug : undefined);
+  } = useLesson(slug);
+
+  // Derived values
+
+  const isLocked = lessonMetaData?.status === "locked";
+
+  const lesson = slug && !isLocked ? use(getLesson(slug)) : null;
 
   if (!lesson || !slug) {
     return <EmptyLessonState />;
   }
 
   const { default: Article, toc, frontmatter } = lesson;
-  const exercises = frontmatter.exercises;
 
-  // Derived values
-  const lessonId = frontmatter.lessonId;
+  const exercises = frontmatter.exercises;
 
   const isLessonCompleted = !!progress?.completedAt;
   const isCompleteButtonDisabled =
@@ -57,6 +61,7 @@ export function LessonPage() {
     previousLesson?.status === "completed";
   const canNavigateToNextLesson =
     nextLesson?.status === "current" || nextLesson?.status === "completed";
+
   // handlers
   const handlePreviousLesson = () => {
     if (canNavigateToPreviousLesson && previousLesson) {
@@ -72,6 +77,7 @@ export function LessonPage() {
     if (!user) return;
     completeLesson(slug);
   };
+
   const handleNextLesson = () => {
     if (canNavigateToNextLesson && nextLesson) {
       navigate(`/app/lessons/${nextLesson.slug}`);
@@ -116,7 +122,7 @@ export function LessonPage() {
               {/* to reset the state of quizzes tabs when navigation */}
 
               <QuizzesTabs
-                key={`$quizzes-${lessonId}`}
+                key={`$quizzes-${slug}`}
                 quizzes={exercises}
                 slug={slug}
               />
