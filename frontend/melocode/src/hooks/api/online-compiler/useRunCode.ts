@@ -12,10 +12,6 @@ type RunCodeOutput = {
   time: string;
 };
 
-const API_BASE = import.meta.env.DEV
-  ? "/compiler-api"
-  : "https://" + "api.onlinecompiler.io";
-
 const runCode = async ({
   code,
   language,
@@ -25,7 +21,7 @@ const runCode = async ({
 }): Promise<RunCodeOutput> => {
   const compiler = compilers[language];
   const response = await axios.post<RunCodeOutput>(
-    `${API_BASE}/api/run-code-sync`,
+    "/api/run-code",
     {
       compiler,
       code: code,

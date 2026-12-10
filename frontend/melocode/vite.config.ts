@@ -30,10 +30,10 @@ export default defineConfig({
   ],
   server: {
     proxy: {
-      "/compiler-api": {
+      "/api/run-code": {
         target: "https://api.onlinecompiler.io",
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/compiler-api/, ""),
+        rewrite: () => "/api/run-code-sync/",
       },
     },
   },
