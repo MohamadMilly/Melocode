@@ -3,6 +3,10 @@
     {
       "source": "/(.*)",
       "destination": "/index.html"
+    },
+    {
+      "source": "/compiler-api/:path*",
+      "destination": "https://onlinecompiler.io"
     }
   ]
 }
