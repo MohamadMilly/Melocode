@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/compiler-api/api/run-code-sync/",
-      "destination": "https://onlinecompiler.io"
+      "destination": "https://onlinecompiler.io/api/run-code-sync"
     },
     {
       "source": "/(.*)",
