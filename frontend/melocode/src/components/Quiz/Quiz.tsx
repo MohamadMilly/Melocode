@@ -44,7 +44,6 @@ export function Quiz({
 
   const hasCorrectSubmission = submission?.isCorrect ?? false;
   const hasGivenUp = !!giveUpData;
-  const isQuizCompleted = hasCorrectSubmission || hasGivenUp;
 
   useEffect(() => {
     if (submission) {
@@ -63,7 +62,7 @@ export function Quiz({
       handleAnswerChange={handleAnswerChange}
       userAnswer={userAnswer}
       submission={submission}
-    > 
+    >
       <Tabs.Content
         value={name}
         className={`min-h-0 flex-1 rounded-2xl bg-[var(--gray-1)] p-1 data-[state=active]:animate-slideRight

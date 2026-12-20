@@ -74,6 +74,10 @@ const paths: Record<string, { path: string; file: string }> = {
     path: "./cpp/cpp_basics",
     file: "cpp-code-anatomy.mdx",
   },
+  "cpp-variables": {
+    path: "./cpp/cpp_basics",
+    file: "cpp-variables.mdx",
+  },
 };
 
 type LessonModule = {
