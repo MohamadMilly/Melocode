@@ -4,13 +4,15 @@ import { useMe } from "../../hooks/api/me/useMe";
 import { getAvatarFullBack } from "../../shared/utils/getAvatarFullback";
 import {
   BrainCircuit,
+  Code2,
   Flame,
+  Map,
   Menu,
   Settings,
   Star,
   Trophy,
 } from "lucide-react";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import { useState } from "react";
 import { Ping } from "../ui/Ping";
 import { Button } from "../ui/Button";
@@ -21,6 +23,13 @@ import { useAuth } from "../../contexts/AuthContext";
 type NavBarProps = {
   connectedUsersCount: number;
 };
+
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+  `flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium no-underline transition-colors ${
+    isActive
+      ? "bg-[var(--accent-3)] text-[var(--accent-11)]"
+      : "text-[var(--gray-11)] hover:bg-[var(--gray-3)] hover:text-[var(--gray-12)]"
+  }`;
 
 export function NavBar({ connectedUsersCount }: NavBarProps) {
   const [isAISidebarOpen, setIsAISidebarOpen] = useState(false);
@@ -34,18 +43,39 @@ export function NavBar({ connectedUsersCount }: NavBarProps) {
 
   return (
     <>
-      <nav className="flex justify-between items-center sticky top-0 z-100 backdrop-blur-md bg-[var(--gray-1)]/90 md:px-6 px-3 py-2 border-b border-[var(--gray-6)]/15">
+      <nav className="sticky top-0 z-100 flex items-center justify-between gap-3 border-b border-[var(--gray-6)]/15 bg-[var(--gray-1)]/90 px-3 py-2 backdrop-blur-md md:grid md:grid-cols-[1fr_auto_1fr] md:px-6">
         <Link
           to="/app"
           aria-label="ميلوكود - الصفحة الرئيسية"
-          className="text-[var(--accent-11)] no-underline"
+          className="shrink-0 justify-self-start text-[var(--accent-11)] no-underline"
         >
           <Text size={"6"} weight={"medium"}>
             ميلوكود
           </Text>
         </Link>
 
-        <Flex gap={"3"} align={"center"}>
+        <div className="hidden items-center gap-1 rounded-full border border-[var(--gray-4)] bg-[var(--gray-2)]/70 p-1 md:flex md:justify-self-center">
+          <NavLink to="/app/paths" className={navLinkClass}>
+            <Map size={16} aria-hidden="true" />
+            <span>المسارات</span>
+          </NavLink>
+          <NavLink to="/app/editor" className={navLinkClass}>
+            <Code2 size={16} aria-hidden="true" />
+            <span>محرر الأكواد</span>
+          </NavLink>
+          <NavLink to="/app/leaderboard" className={navLinkClass}>
+            <Trophy size={16} aria-hidden="true" />
+            <span className="hidden lg:inline">المتصدرين</span>
+          </NavLink>
+          {user && (
+            <NavLink to="/app/achievements" className={navLinkClass}>
+              <Star size={16} aria-hidden="true" />
+              <span className="hidden lg:inline">الإنجازات</span>
+            </NavLink>
+          )}
+        </div>
+
+        <Flex gap={"3"} align={"center"} className="shrink-0 md:justify-self-end">
           <Button
             aria-label="افتح مساعد ميلوكود"
             onClick={() => setIsAISidebarOpen(true)}
@@ -67,7 +97,7 @@ export function NavBar({ connectedUsersCount }: NavBarProps) {
           )}
           {user && (
             <>
-              <Flex gap={"1"} align={"center"} className="hidden md:flex">
+              <Flex gap={"1"} align={"center"} className="hidden lg:flex">
                 <Flex align={"center"} gap={"1"}>
                   <Ping />
                   <Text as="span" size={"2"}>
@@ -77,7 +107,7 @@ export function NavBar({ connectedUsersCount }: NavBarProps) {
                 <div className="mx-1">
                   <Text
                     size={"3"}
-                    className="text-[var(--gray-11)] pointer-events-none select-none"
+                    className="pointer-events-none select-none text-[var(--gray-11)]"
                   >
                     •
                   </Text>
@@ -137,6 +167,14 @@ export function NavBar({ connectedUsersCount }: NavBarProps) {
                 </button>
               }
             >
+              <RouteLink route="/app/paths" tipContent="المسارات">
+                <span>المسارات</span>
+                <Map size={18} />
+              </RouteLink>
+              <RouteLink route="/app/editor" tipContent="محرر الأكواد">
+                <span>محرر الأكواد</span>
+                <Code2 size={18} />
+              </RouteLink>
               <RouteLink route="/app/leaderboard" tipContent="لوحة المتصدرين">
                 <span>لوحة المتصدرين</span>
                 <Trophy size={18} />
@@ -155,14 +193,6 @@ export function NavBar({ connectedUsersCount }: NavBarProps) {
           </div>
 
           <Flex align={"center"} gap={"2"} className="hidden! md:flex!">
-            <RouteLink tipContent="لوحة المتصدرين" route="/app/leaderboard">
-              <Trophy size={18} />
-            </RouteLink>
-            {user && (
-              <RouteLink route="/app/achievements" tipContent="الإنجازات">
-                <Star size={18} />
-              </RouteLink>
-            )}
             <RouteLink tipContent="الإعدادات" route="/app/settings">
               <Settings size={18} />
             </RouteLink>

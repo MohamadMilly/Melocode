@@ -9,6 +9,7 @@ import { ErrorPage } from "./components/ui/NotFoundPage";
 import { UsersLeaderBoardPage } from "./pages/app/UsersLeaderBoardPage";
 import { AchievementsPage } from "./pages/app/AchievementsPage";
 import { SettingsPage } from "./pages/app/SettingsPage";
+import { EditorPage } from "./pages/app/EditorPage";
 import { LandingPage } from "./pages/LandingPage";
 import { Suspense } from "react";
 import { LessonSkeleton } from "./components/Lesson/skeleton/LessonSkeleton";
@@ -61,6 +62,10 @@ export const routes = [
       {
         path: "settings",
         element: <SettingsPage />,
+      },
+      {
+        path: "editor",
+        element: <EditorPage />,
       },
     ],
   },

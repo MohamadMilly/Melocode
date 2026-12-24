@@ -16,19 +16,22 @@ type CodeEditorProps = Omit<IAceEditorProps, "value" | "onChange"> & {
 export function CodeEditor({
   code = "",
   onChange,
+  className = "",
+  style,
   ...options
 }: CodeEditorProps) {
   return (
     <AceEditor
       {...options}
       readOnly={options.readOnly ?? false}
-      className="code-editor"
+      className={`code-editor ${className}`}
       placeholder="write your code here..."
       theme={options.theme ?? `cloud9_night`}
       minLines={options.minLines ?? 5}
       maxLines={options.maxLines ?? 25}
       style={{
         backgroundColor: "#1a1b26",
+        ...style,
       }}
       width="100%"
       mode={options.mode}

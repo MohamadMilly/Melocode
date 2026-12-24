@@ -7,13 +7,19 @@ type ConsoleProps = {
   loggerRef: Ref<HTMLDivElement>;
   clear: () => void;
   logs: ConsoleLog[];
+  className?: string;
 };
 
-export function Console({ loggerRef = null, clear, logs }: ConsoleProps) {
+export function Console({
+  loggerRef = null,
+  clear,
+  logs,
+  className = "max-h-[200px]",
+}: ConsoleProps) {
   return (
     <div
       ref={loggerRef}
-      className="relative max-h-[200px] overflow-y-auto bg-[var(--gray-1)] rounded p-2 flex flex-col gap-1"
+      className={`relative overflow-y-auto bg-[var(--gray-1)] rounded p-2 flex flex-col gap-1 ${className}`}
     >
       {" "}
       <Flex
