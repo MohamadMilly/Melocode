@@ -1,14 +1,13 @@
 import { apiClient } from "../../../api/api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { AxiosError } from "axios";
 import type {
   GetLessonResponse,
-  ResponseError,
   UserLessonProgress,
 } from "@app/types";
 import { useAuth } from "../../../contexts/AuthContext";
 import toast from "react-hot-toast";
 import { getErrorMessage } from "../../../shared/utils/getErrorMessage";
+import type { AppError } from "../../../shared/errors/AppError";
 
 const completeLesson = async (
   slug: string
@@ -24,7 +23,7 @@ export function useCompleteLesson() {
 
   return useMutation<
     { progress: UserLessonProgress },
-    AxiosError<ResponseError>,
+    AppError,
     string
   >({
     mutationKey: ["complete-lesson"],

@@ -1,11 +1,10 @@
 import type {
   GetUsersResponse,
   LeaderboardSortOrder,
-  ResponseError,
 } from "@app/types";
 import { apiClient } from "../../../api/api";
 import { useQuery } from "@tanstack/react-query";
-import type { AxiosError } from "axios";
+import type { AppError } from "../../../shared/errors/AppError";
 
 const getUsers = async <T extends LeaderboardSortOrder>(
   sortBy: T,
@@ -19,9 +18,8 @@ const getUsers = async <T extends LeaderboardSortOrder>(
 
 export function useUsers(sortBy: LeaderboardSortOrder) {
   const { data, isLoading, error } = useQuery<
-    any,
-    AxiosError<ResponseError>,
-    GetUsersResponse
+    GetUsersResponse,
+    AppError
   >({
     queryKey: ["users", sortBy],
     queryFn: () => getUsers(sortBy),

@@ -1,14 +1,12 @@
 import type {
-  ResponseError,
   RegisterRequestBody,
   RegisterResponseBody,
-  serverFormError,
 } from "@app/types";
 import { apiClient } from "../../../api/api";
 import { useMutation } from "@tanstack/react-query";
-import type { AxiosError } from "axios";
 import { useAuth } from "../../../contexts/AuthContext";
 import { useNavigate } from "react-router";
+import type { AppError } from "../../../shared/errors/AppError";
 
 const signup = async ({
   fullname,
@@ -31,7 +29,7 @@ export function useSignup() {
   const navigate = useNavigate();
   return useMutation<
     RegisterResponseBody,
-    AxiosError<{ errors: serverFormError[] } | ResponseError>,
+    AppError,
     RegisterRequestBody
   >({
     mutationKey: ["signup"],

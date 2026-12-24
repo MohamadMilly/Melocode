@@ -1,10 +1,10 @@
-import type { Achievement, ResponseError } from "@app/types";
+import type { Achievement } from "@app/types";
 import { apiClient } from "../../../api/api";
 import { useQuery } from "@tanstack/react-query";
-import type { AxiosError } from "axios";
 import { useEffect } from "react";
 import toast from "react-hot-toast";
 import { getErrorMessage } from "../../../shared/utils/getErrorMessage";
+import type { AppError } from "../../../shared/errors/AppError";
 
 const getAchievements = async (): Promise<{ achievements: Achievement[] }> => {
   const response = await apiClient.get("/me/achievements");
@@ -15,7 +15,7 @@ const getAchievements = async (): Promise<{ achievements: Achievement[] }> => {
 export function useMyAchievements() {
   const { data, isLoading, error } = useQuery<
     { achievements: Achievement[] },
-    AxiosError<ResponseError>
+    AppError
   >({
     queryKey: ["me", "achievements"],
     queryFn: getAchievements,

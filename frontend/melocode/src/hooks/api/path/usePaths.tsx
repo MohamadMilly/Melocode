@@ -1,7 +1,7 @@
-import type { Path, ResponseError } from "@app/types";
+import type { Path } from "@app/types";
 import { apiClient } from "../../../api/api";
 import { useQuery } from "@tanstack/react-query";
-import type { AxiosError } from "axios";
+import type { AppError } from "../../../shared/errors/AppError";
 
 const getPaths = async (): Promise<{ paths: Path[] }> => {
   const response = await apiClient.get("/paths");
@@ -12,7 +12,7 @@ const getPaths = async (): Promise<{ paths: Path[] }> => {
 export function usePaths() {
   const { data, isLoading, error } = useQuery<
     { paths: Path[] },
-    AxiosError<ResponseError>
+    AppError
   >({
     queryKey: ["paths"],
     queryFn: getPaths,

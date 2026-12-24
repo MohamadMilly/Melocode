@@ -1,8 +1,8 @@
-import type { ResponseError } from "@app/types";
 import { useMutation } from "@tanstack/react-query";
-import axios, { AxiosError } from "axios";
+import axios from "axios";
 import { compilers } from "../../../shared/constants/compilers.constants";
 import type { Language } from "../../../shared/types/languages.types";
+import { AppError, toAppError } from "../../../shared/errors/AppError";
 
 type RunCodeOutput = {
   output: string;
@@ -20,29 +20,36 @@ const runCode = async ({
   language: Language;
 }): Promise<RunCodeOutput> => {
   const compiler = compilers[language];
-  const response = await axios.post<RunCodeOutput>(
-    "/api/run-code",
-    {
-      compiler,
-      code: code,
-    },
-    {
-      headers: {
-        Authorization: import.meta.env.VITE_ONLINE_COMPILER_API_KEY,
-        "Content-Type": "application/json",
+  try {
+    const response = await axios.post<RunCodeOutput>(
+      "/api/run-code",
+      {
+        compiler,
+        code: code,
       },
-    },
-  );
-  if (response.data.status === "error") {
-    throw new Error(response.data.error || "حدث خطأ أثناء تنفيذ الكود");
+      {
+        headers: {
+          Authorization: import.meta.env.VITE_ONLINE_COMPILER_API_KEY,
+          "Content-Type": "application/json",
+        },
+      },
+    );
+    if (response.data.status === "error") {
+      throw new AppError({
+        kind: "execution",
+        message: response.data.error || "حدث خطأ أثناء تنفيذ الكود",
+      });
+    }
+    return response.data;
+  } catch (error) {
+    throw toAppError(error);
   }
-  return response.data;
 };
 
 export function useRunCode() {
   return useMutation<
     RunCodeOutput,
-    AxiosError<ResponseError>,
+    AppError,
     { code: string; language: Language }
   >({
     mutationKey: ["run-code"],

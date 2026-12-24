@@ -1,15 +1,15 @@
 import { Card, Flex, Grid, Text } from "@radix-ui/themes";
 import { Award } from "lucide-react";
-import type { Achievement, ResponseError } from "@app/types";
+import type { Achievement } from "@app/types";
 import { AchievementCard } from "./AchievementCard";
 import { AchievementSkeleton } from "./skeleton/AchievementSkeleton";
 import { ErrorElement } from "../ui/ErrorElement";
-import type { AxiosError } from "axios";
+import type { AppError } from "../../shared/errors/AppError";
 
 type AchievementsListProps = {
   achievements: Achievement[];
   isLoading: boolean;
-  error?: AxiosError<ResponseError> | null;
+  error?: AppError | null;
 };
 
 export function AchievementsList({
@@ -18,7 +18,7 @@ export function AchievementsList({
   error,
 }: AchievementsListProps) {
   if (error) {
-    return <ErrorElement axiosError={error} />;
+    return <ErrorElement error={error} />;
   }
 
   if (isLoading) {

@@ -73,7 +73,7 @@ export function UsersLeaderBoardPage() {
             }
           />
           {error ? (
-            <ErrorElement axiosError={error} />
+            <ErrorElement error={error} />
           ) : (
             <UserList
               users={users as LeaderBoardUser[]}

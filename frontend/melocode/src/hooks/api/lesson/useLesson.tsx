@@ -1,14 +1,13 @@
 import type {
   GetLessonResponse,
-  ResponseError,
   UserLessonProgress,
 } from "@app/types";
 import { apiClient } from "../../../api/api";
 import { useQuery } from "@tanstack/react-query";
-import type { AxiosError } from "axios";
 import { useEffect } from "react";
 import toast from "react-hot-toast";
 import { getErrorMessage } from "../../../shared/utils/getErrorMessage";
+import type { AppError } from "../../../shared/errors/AppError";
 
 const getLesson = async (slug: string): Promise<GetLessonResponse> => {
   const response = await apiClient.get<GetLessonResponse>(`/lessons/${slug}`);
@@ -19,7 +18,7 @@ const getLesson = async (slug: string): Promise<GetLessonResponse> => {
 export function useLesson(slug: string | undefined) {
   const { data, isLoading, error } = useQuery<
     GetLessonResponse,
-    AxiosError<ResponseError>
+    AppError
   >({
     queryKey: ["me", "lessons", slug],
     queryFn: () => getLesson(slug as string),

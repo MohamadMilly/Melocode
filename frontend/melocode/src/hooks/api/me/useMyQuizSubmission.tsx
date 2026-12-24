@@ -1,10 +1,10 @@
-import type { QuizSubmission, ResponseError } from "@app/types";
+import type { QuizSubmission } from "@app/types";
 import { apiClient } from "../../../api/api";
 import { useQuery } from "@tanstack/react-query";
-import type { AxiosError } from "axios";
 import { useEffect } from "react";
 import toast from "react-hot-toast";
 import { getErrorMessage } from "../../../shared/utils/getErrorMessage";
+import type { AppError } from "../../../shared/errors/AppError";
 
 const getMyQuizSubmissions = async (
   quizId: string,
@@ -17,7 +17,7 @@ const getMyQuizSubmissions = async (
 export function useMyQuizSubmissions(quizId: string) {
   const { data, isLoading, error } = useQuery<
     { submissions: QuizSubmission[] },
-    AxiosError<ResponseError>
+    AppError
   >({
     queryKey: ["me", "quizzes", quizId, "submissions"],
     queryFn: () => getMyQuizSubmissions(quizId),

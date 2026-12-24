@@ -2,13 +2,13 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MapNode, type Node } from "./MapNode";
 import { SvgPath } from "./SvgPath";
 import { Spinner } from "@radix-ui/themes";
-import type { AxiosError } from "axios";
+import type { AppError } from "../../shared/errors/AppError";
 import { ErrorElement } from "../ui/ErrorElement";
 
 type ProgressMapProps = {
   nodes: Node[];
   isLoading: boolean;
-  error: AxiosError<{ message: string }> | null;
+  error: AppError | null;
 };
 
 export function ProgressMap({ nodes, isLoading, error }: ProgressMapProps) {
@@ -77,7 +77,7 @@ export function ProgressMap({ nodes, isLoading, error }: ProgressMapProps) {
         <Spinner size={"3"} />
       </div>
     );
-  if (error) return <ErrorElement axiosError={error} />;
+  if (error) return <ErrorElement error={error} />;
   return (
     <div
       ref={mapContainerRef}

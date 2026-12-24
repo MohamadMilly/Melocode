@@ -1,7 +1,7 @@
-import type { QuizTestCase, ResponseError } from "@app/types";
+import type { QuizTestCase } from "@app/types";
 import { apiClient } from "../../../api/api";
 import { useQuery } from "@tanstack/react-query";
-import type { AxiosError } from "axios";
+import type { AppError } from "../../../shared/errors/AppError";
 
 const getQuizTestCases = async (
   quizId: string,
@@ -13,7 +13,7 @@ const getQuizTestCases = async (
 export function useQuizTestCase(quizId: string) {
   const { data, isLoading, error, refetch } = useQuery<
     { testCases: Omit<QuizTestCase, "output">[] },
-    AxiosError<ResponseError>
+    AppError
   >({
     queryKey: ["quizzes", quizId, "test-cases"],
     queryFn: () => getQuizTestCases(quizId),

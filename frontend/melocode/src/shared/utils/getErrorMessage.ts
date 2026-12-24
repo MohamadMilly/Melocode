@@ -1,23 +1,38 @@
-import type { ResponseError } from "@app/types";
-import type { AxiosError } from "axios";
+import { toAppError } from "../errors/AppError";
 import { messagesByCode } from "../constants/errorMessages";
 
-export function getErrorMessage(
-  error: AxiosError<ResponseError | Error>,
-): string {
-  const response = error.response;
-  let message = "حدث خطأ غير متوقع. يرجى المحاولة لاحقًا.";
-  if (!response) {
-    message = "تأكد من اتصالك بالإنترنت وحاول مرة أخرى.";
-  } else if (response.status >= 500) {
-    message = "حدث خطأ في الخادم. يرجى المحاولة لاحقًا.";
-  } else {
-    const payload = response.data;
-    if (payload && "code" in payload) {
-      const code = payload.code;
-      message = messagesByCode[code] || message;
-    }
+const unexpectedErrorMessage = "حدث خطأ غير متوقع. يرجى المحاولة لاحقًا.";
+
+export function getErrorMessage(error: unknown): string {
+  const appError = toAppError(error);
+  if (appError.kind === "network") {
+    return appError.message;
   }
 
-  return message;
+  if (appError.kind === "http") {
+    if (appError.status !== undefined && appError.status >= 500) {
+      return "حدث خطأ في الخادم. يرجى المحاولة لاحقًا.";
+    }
+
+    if (
+      appError.code &&
+      Object.prototype.hasOwnProperty.call(messagesByCode, appError.code)
+    ) {
+      return messagesByCode[appError.code];
+    }
+
+    const payloadMessage =
+      appError.payload?.error ?? appError.payload?.message;
+    if (payloadMessage?.trim()) {
+      return payloadMessage;
+    }
+
+    return unexpectedErrorMessage;
+  }
+
+  if (appError.message.trim()) {
+    return appError.message;
+  }
+
+  return unexpectedErrorMessage;
 }

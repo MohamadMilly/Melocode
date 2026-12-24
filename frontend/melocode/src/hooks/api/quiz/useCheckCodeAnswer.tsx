@@ -6,14 +6,13 @@ import { useSubmitQuizAnswer } from "./useSubmitQuizAnswer";
 import type {
   QuizSubmission,
   QuizTestCase,
-  ResponseError,
   UserQuizOutput,
 } from "@app/types";
-import { AxiosError } from "axios";
 import { extractFunctionsNames } from "../../../shared/utils/extractFunctionsNames";
 import type { Language } from "../../../shared/types/languages.types";
 import { templates } from "../../../code_templates";
 import type { QuizTestCaseResult } from "../../../shared/types/Quiz.types";
+import { toAppError, type AppError } from "../../../shared/errors/AppError";
 
 export function useCheckCodeAnswer(
   quizId: string,
@@ -99,11 +98,17 @@ export function useCheckCodeAnswer(
     mutateAsync: triggerCheckAnswer,
   } = useMutation<
     QuizSubmission | null | undefined,
-    AxiosError<ResponseError>,
+    AppError,
     { code: string }
   >({
     mutationKey: ["check-answer"],
-    mutationFn: checkAnswer,
+    mutationFn: async (variables) => {
+      try {
+        return await checkAnswer(variables);
+      } catch (error) {
+        throw toAppError(error);
+      }
+    },
   });
 
   return {

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { apiClient } from "../../../api/api";
 import type { GetUserProgressResponse } from "@app/types";
+import type { AppError } from "../../../shared/errors/AppError";
 
 const getUserProgress = async (
   userId: number,
@@ -11,7 +12,10 @@ const getUserProgress = async (
 };
 
 export function useUserProgresses(userId: number) {
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, error } = useQuery<
+    GetUserProgressResponse,
+    AppError
+  >({
     queryKey: ["progresses", userId],
     queryFn: () => getUserProgress(userId),
     staleTime: 5 * 1000 * 60,

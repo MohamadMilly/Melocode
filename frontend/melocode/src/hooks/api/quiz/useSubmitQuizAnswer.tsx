@@ -4,11 +4,10 @@ import type {
   CreateQuizSubmissionResponse,
   CreateSubmissionRequestBody,
   GetLessonQuizzesSubmissionsResponse,
-  ResponseError,
 } from "@app/types";
-import type { AxiosError } from "axios";
 import { getErrorMessage } from "../../../shared/utils/getErrorMessage";
 import { toast } from "react-hot-toast";
+import type { AppError } from "../../../shared/errors/AppError";
 
 interface SubmitArgs extends CreateSubmissionRequestBody {
   quizId: string;
@@ -34,7 +33,7 @@ export function useSubmitQuizAnswer() {
 
   return useMutation<
     CreateQuizSubmissionResponse,
-    AxiosError<ResponseError>,
+    AppError,
     MutationArgs
   >({
     mutationKey: ["submit-quiz-answer"],

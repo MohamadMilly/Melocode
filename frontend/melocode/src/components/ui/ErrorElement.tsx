@@ -1,15 +1,14 @@
-import type { ResponseError } from "@app/types";
-import type { AxiosError } from "axios";
 import { getErrorMessage } from "../../shared/utils/getErrorMessage";
+import type { AppError } from "../../shared/errors/AppError";
 import { Text } from "@radix-ui/themes";
 import { CircleX } from "lucide-react";
 
 export function ErrorElement({
-  axiosError,
+  error,
 }: {
-  axiosError: AxiosError<ResponseError>;
+  error: AppError;
 }) {
-  const message = getErrorMessage(axiosError);
+  const message = getErrorMessage(error);
   return (
     <Text
       as="p"

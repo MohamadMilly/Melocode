@@ -2,13 +2,12 @@ import { useQuery } from "@tanstack/react-query";
 import { apiClient } from "../../../api/api";
 import type {
   GetLessonQuizzesSubmissionsResponse,
-  ResponseError,
 } from "@app/types";
 import { useAuth } from "../../../contexts/AuthContext";
-import type { AxiosError } from "axios";
 import { useEffect } from "react";
 import toast from "react-hot-toast";
 import { getErrorMessage } from "../../../shared/utils/getErrorMessage";
+import type { AppError } from "../../../shared/errors/AppError";
 
 const getLessonQuizzesSubmissions = async (
   slug: string,
@@ -28,7 +27,7 @@ export function useMyLessonSubmissions(slug: string, isCorrect?: boolean) {
   const { user } = useAuth();
   const { data, isLoading, error } = useQuery<
     GetLessonQuizzesSubmissionsResponse,
-    AxiosError<ResponseError>
+    AppError
   >({
     queryKey: ["me", "lessons", slug, "submissions"],
     queryFn: () => getLessonQuizzesSubmissions(slug, isCorrect),

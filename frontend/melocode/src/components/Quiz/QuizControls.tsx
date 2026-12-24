@@ -54,7 +54,7 @@ export function QuizControls({
         submissionError={errors.submission}
       />
 
-      {errors.giveUp && <ErrorElement axiosError={errors.giveUp} />}
+      {errors.giveUp && <ErrorElement error={errors.giveUp} />}
 
       <Flex className="w-full" wrap="wrap" gap="2">
         <Button

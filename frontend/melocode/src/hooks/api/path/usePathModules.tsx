@@ -1,7 +1,7 @@
-import type { Module, ResponseError } from "@app/types";
+import type { Module } from "@app/types";
 import { apiClient } from "../../../api/api";
 import { useQuery } from "@tanstack/react-query";
-import type { AxiosError } from "axios";
+import type { AppError } from "../../../shared/errors/AppError";
 
 const getModules = async ({
   withLessons,
@@ -22,7 +22,7 @@ const getModules = async ({
 export function usePathModules(slug: string, withLessons: boolean = true) {
   const { data, isLoading, error } = useQuery<
     { modules: Module[] },
-    AxiosError<ResponseError>
+    AppError
   >({
     queryKey: ["paths", slug, "modules"],
     queryFn: () => getModules({ pathSlug: slug, withLessons }),

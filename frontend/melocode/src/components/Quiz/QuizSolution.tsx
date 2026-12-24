@@ -14,7 +14,7 @@ export function QuizSolution({ quizId }: QuizSolutionProps) {
   const { answer, isLoading, error } = useQuizAnswer(quizId);
 
   if (isLoading) return <Skeleton width={"100%"} height={"100px"} />;
-  if (error) return <ErrorElement axiosError={error} />;
+  if (error) return <ErrorElement error={error} />;
   if (!answer) return <Text as={"p"}>لم يتم ايجاد الحل...</Text>;
   const answerItems = answer.items;
   return (

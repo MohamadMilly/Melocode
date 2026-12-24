@@ -1,12 +1,11 @@
 import { Box, Text } from "@radix-ui/themes";
-import type { AxiosError } from "axios";
-import type { ResponseError } from "@app/types";
+import type { AppError } from "../../shared/errors/AppError";
 import { ErrorElement } from "../ui/ErrorElement";
 
 type SubmissionFeedbackProps = {
-  runCodeError: AxiosError<ResponseError> | null;
-  testCasesFetchError: AxiosError<ResponseError> | null;
-  submissionError: AxiosError<ResponseError> | null;
+  runCodeError: AppError | null;
+  testCasesFetchError: AppError | null;
+  submissionError: AppError | null;
   lastResult: { isCorrect: boolean } | null | undefined;
 };
 
@@ -20,7 +19,7 @@ export function SubmissionFeedback({
     return (
       <Box>
         <Text as="p" mb={"3"}>الكود فيه مشاكل</Text>
-        <ErrorElement axiosError={runCodeError} />
+        <ErrorElement error={runCodeError} />
       </Box>
     );
   }

@@ -3,14 +3,13 @@ import { Link } from "react-router";
 import { useSignup } from "../../hooks/api/auth/useSignUp";
 import { Form } from "radix-ui";
 import { Button, Flex, Spinner, Text, TextField } from "@radix-ui/themes";
-import type { serverFormError } from "@app/types";
-import { AxiosError } from "axios";
+import { getErrorMessage } from "../../shared/utils/getErrorMessage";
 
 export function SignUpPage() {
   const { mutate: signup, isPending, error } = useSignup();
   const serverErrorMessage =
-    error && error.response?.data && "message" in error.response.data
-      ? error.response.data.message
+    error && (error.status === 500 || error.kind === "network")
+      ? getErrorMessage(error)
       : "";
 
   const [serverErrors, setServerErrors] = useState({
@@ -33,13 +32,8 @@ export function SignUpPage() {
       },
       {
         onError: (error) => {
-          const errorData = error.response?.data;
-          if (
-            error instanceof AxiosError &&
-            errorData &&
-            "errors" in errorData
-          ) {
-            const validationErrors: serverFormError[] = errorData.errors;
+          const validationErrors = error.payload?.errors;
+          if (error.kind === "http" && validationErrors) {
             if (
               Array.isArray(validationErrors) &&
               validationErrors.length > 0

@@ -1,14 +1,12 @@
 import type {
   LoginRequestBody,
   LoginResponseBody,
-  ResponseError,
-  serverFormError,
 } from "@app/types";
 import { useAuth } from "../../../contexts/AuthContext";
 import { useNavigate } from "react-router";
 import { useMutation } from "@tanstack/react-query";
-import type { AxiosError } from "axios";
 import { apiClient } from "../../../api/api";
+import type { AppError } from "../../../shared/errors/AppError";
 
 export const login = async ({
   username,
@@ -27,7 +25,7 @@ export function useLogin() {
 
   return useMutation<
     LoginResponseBody,
-    AxiosError<ResponseError>,
+    AppError,
     LoginRequestBody
   >({
     mutationFn: login,

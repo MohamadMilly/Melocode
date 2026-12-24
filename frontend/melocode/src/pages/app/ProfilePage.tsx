@@ -35,7 +35,7 @@ export function ProfilePage() {
   if (error) {
     return (
       <PageMain className="mx-auto max-w-5xl px-4 py-12">
-        <ErrorElement axiosError={error} />
+        <ErrorElement error={error} />
       </PageMain>
     );
   }

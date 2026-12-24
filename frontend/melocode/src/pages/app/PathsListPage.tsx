@@ -31,7 +31,7 @@ export function PathsListPage() {
             <Spinner size="3" />
           </Flex>
         ) : error ? (
-          <ErrorElement axiosError={error} />
+          <ErrorElement error={error} />
         ) : paths.length === 0 ? (
           <Text as="p" color="gray" my={"4"}>
             لا توجد مسارات متاحة حالياً.

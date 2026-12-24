@@ -1,13 +1,12 @@
 import type {
   GetLessonQuizzesGiveUpsResponse,
   QuizGiveUp,
-  ResponseError,
 } from "@app/types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiClient } from "../../../api/api";
-import type { AxiosError } from "axios";
 import toast from "react-hot-toast";
 import { getErrorMessage } from "../../../shared/utils/getErrorMessage";
+import type { AppError } from "../../../shared/errors/AppError";
 
 type GiveUpResponse = {
   giveUp: QuizGiveUp;
@@ -31,7 +30,7 @@ export function useGiveUpToQuiz() {
 
   return useMutation<
     GiveUpResponse,
-    AxiosError<ResponseError>,
+    AppError,
     GiveUpMutationArgs
   >({
     mutationKey: ["give-up-to-quiz"],

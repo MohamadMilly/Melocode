@@ -1,5 +1,6 @@
 import axios, { type AxiosRequestConfig, type AxiosResponse } from "axios";
 import { socket } from "../socket";
+import { toAppError } from "../shared/errors/AppError";
 
 const VITE_API_URL = import.meta.env.VITE_API_URL;
 
@@ -37,7 +38,7 @@ apiClient.interceptors.request.use(
     return config;
   },
   (error) => {
-    return Promise.reject(error);
+    return Promise.reject(toAppError(error));
   },
 );
 
@@ -81,9 +82,9 @@ apiClient.interceptors.response.use(
       localStorage.removeItem("user");
       window.location.href = "/login?message=session_expired";
       socket.disconnect();
-      return Promise.reject(refreshError);
+      return Promise.reject(toAppError(refreshError));
     }
 
-    return Promise.reject(error);
+    return Promise.reject(toAppError(error));
   },
 );
