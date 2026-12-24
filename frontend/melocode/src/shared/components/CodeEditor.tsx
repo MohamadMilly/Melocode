@@ -6,6 +6,7 @@ import "ace-builds/src-noconflict/mode-html";
 import "ace-builds/src-noconflict/mode-c_cpp";
 import "ace-builds/src-noconflict/ext-language_tools";
 import "ace-builds/src-noconflict/snippets/c_cpp";
+import "ace-builds/src-noconflict/snippets/javascript";
 import "ace-builds/src-noconflict/theme-cloud9_night";
 
 type CodeEditorProps = Omit<IAceEditorProps, "value" | "onChange"> & {
