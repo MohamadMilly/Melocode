@@ -73,13 +73,13 @@ function App() {
         }}
       />
       <Toaster
-        position="top-center"
+        position="top-left"
         toastOptions={{
           duration: 5000,
           style: {
             borderRadius: "10px",
-            background: "#333",
-            color: "#fff",
+            background: "var(--gray-2)",
+            color: "var(--gray-12)"
           },
         }}
       />

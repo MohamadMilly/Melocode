@@ -12,7 +12,14 @@ import { LessonNote } from "./LessonNote";
 import { LessonSubSectionHeading } from "./LessonSubSectionHeading";
 import { OrderedList } from "../ui/OrderedList";
 import { HorizontalRule } from "../ui/HorizontalRule";
-import type { ReactNode } from "react";
+import {
+  LessonTable,
+  LessonTableBody,
+  LessonTableCell,
+  LessonTableHead,
+  LessonTableHeader,
+  LessonTableRow,
+} from "./LessonTable";
 
 export const markDownComponents = {
   h1: LessonTitle,
@@ -28,11 +35,12 @@ export const markDownComponents = {
   ol: OrderedList,
   Mark: Mark,
   img: LessonImage,
+  LessonImage: LessonImage,
   LessonNote: LessonNote,
-  table: ({ children }: { children: ReactNode }) => (
-    <div className="my-6 w-full overflow-x-auto rounded-xl border border-[var(--gray-5)]">
-      <table className="!my-0">{children}</table>
-    </div>
-  ),
-  
+  table: LessonTable,
+  thead: LessonTableHead,
+  tbody: LessonTableBody,
+  tr: LessonTableRow,
+  th: LessonTableHeader,
+  td: LessonTableCell,
 };
