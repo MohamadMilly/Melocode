@@ -1,6 +1,6 @@
 import type { Language } from "../types/languages.types";
 
-const PATTERNS: Record<Language, RegExp> = {
+const PATTERNS: Record<Exclude<Language, "html">, RegExp> = {
   javascript:
     /function\s+([a-zA-Z0-9_$]+)\s*\(|const\s+([a-zA-Z0-9_$]+)\s*=\s*(?:\([^)]*\)|[a-zA-Z0-9_$]+)\s*=>/g,
 
@@ -8,6 +8,7 @@ const PATTERNS: Record<Language, RegExp> = {
 };
 
 export function extractFunctionsNames(code: string, language: Language) {
+  if (language === "html") return [];
   const regex = PATTERNS[language];
   if (!regex) return [];
 
