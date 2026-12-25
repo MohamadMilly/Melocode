@@ -97,7 +97,7 @@
     text-wrap:nowrap;
   }
 
-  li {
+  li,p {
     text-wrap: wrap;
   }
 }
