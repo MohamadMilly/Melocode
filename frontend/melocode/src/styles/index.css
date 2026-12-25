@@ -77,46 +77,6 @@
     color: rgba(255, 255, 255, 0.3);
   }
 
-  table {
-    margin: 2rem 0;
-    width: 100%;
-
-    font-size: 0.95rem;
-
-    color: var(--gray-11);
-  }
-
-  th,
-  td {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    flex: 1 1 0px;
-
-    text-align: center;
-    padding: 1rem 1.25rem;
-    text-wrap: wrap;
-    min-width: 200px;
-  }
-
-  table tr {
-    border-bottom: 1px solid var(--gray-3);
-    transition: background-color 0.2s ease;
-    display: flex;
-  }
-
-  th {
-    background-color: var(--gray-2);
-    font-weight: 600;
-
-    color: var(--gray-12);
-    text-transform: uppercase;
-
-    letter-spacing: 0.05em;
-
-    border-bottom: 1px solid var(--gray-5);
-  }
-
   textarea:not(.ace_text-input) {
     max-height: 300px !important;
     height: auto !important;
@@ -134,6 +94,11 @@
   mark:not(.ace_editor *),
   span:not(.ace_editor *) {
     unicode-bidi: isolate !important;
+    text-wrap:nowrap;
+  }
+
+  li {
+    text-wrap: wrap;
   }
 }
 
