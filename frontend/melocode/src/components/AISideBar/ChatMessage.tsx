@@ -13,7 +13,7 @@ export function ChatMessage({ message }: { message: ChatMessageData }) {
     <div className={`flex items-end gap-2 ${isUser ? "justify-start" : "justify-end"}`}>
       <div
         dir="auto"
-        className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-xs ${
+        className={`max-w-[99%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-xs ${
           isUser
             ? "rounded-br-sm border border-[var(--accent-6)]/75 bg-[var(--accent-3)] text-[var(--gray-12)]"
             : "rounded-bl-sm border border-[var(--gray-4)] bg-[var(--gray-2)]/90 text-[var(--gray-12)] [&>*:last-child]:!mb-0"
