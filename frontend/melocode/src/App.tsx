@@ -75,7 +75,7 @@ function App() {
       <Toaster
         position="top-left"
         toastOptions={{
-          duration: 5000,
+          duration: 3000,
           style: {
             borderRadius: "10px",
             background: "var(--gray-2)",
