@@ -14,7 +14,12 @@ import { Direction } from "radix-ui";
 
 const router = createBrowserRouter(routes);
 
-const client = new QueryClient();
+const client = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 2,
+    },
+  }});
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
