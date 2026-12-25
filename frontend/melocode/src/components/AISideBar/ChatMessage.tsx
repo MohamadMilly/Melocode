@@ -8,7 +8,7 @@ import { ErrorBoundary } from "react-error-boundary";
 
 export function ChatMessage({ message }: { message: ChatMessageData }) {
   const isUser = message.role === "user";
-
+  
   return (
     <div className={`flex items-end gap-2 ${isUser ? "justify-start" : "justify-end"}`}>
       <div
