@@ -17,7 +17,7 @@ const router = createBrowserRouter(routes);
 const client = new QueryClient({
   defaultOptions: {
     queries: {
-      retry: 2,
+      retry: 1,
     },
   }});
 
