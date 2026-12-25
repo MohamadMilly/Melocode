@@ -1,3 +1,4 @@
+import { Text } from "@radix-ui/themes";
 import { ArrowUp } from "lucide-react";
 import { useState, type KeyboardEvent, type SubmitEvent } from "react";
 import { Button } from "../ui/Button";
@@ -28,30 +29,35 @@ export function ChatInput({ disabled, onSend }: ChatInputProps) {
   }
 
   return (
-    <form
-      onSubmit={submitMessage}
-      className="flex items-end gap-2 rounded-3xl border border-[var(--gray-7)] bg-[var(--gray-2)] p-2.5 shadow-[0_12px_36px_color-mix(in_srgb,var(--gray-8)_18%,transparent)]"
-    >
-      <Textarea
-        aria-label="اكتب رسالتك"
-        autoComplete="off"
-        className="!min-h-12 !max-h-40 !resize-none !rounded-2xl !border-0 !bg-transparent !px-3 !py-3 !leading-relaxed !text-[var(--gray-12)] !shadow-none placeholder:!text-[var(--gray-9)] [field-sizing:content] focus:!outline-none focus:!ring-0"
-        disabled={disabled}
-        onChange={(event) => setMessage(event.target.value)}
-        onKeyDown={handleKeyDown}
-        placeholder="اكتب رسالتك..."
-        rows={2}
-        value={message}
-      />
-      <Button
-        aria-label="إرسال الرسالة"
-        className="!h-11 !w-11 !shrink-0 !rounded-2xl !border !border-[var(--accent-8)] !bg-[var(--accent-9)] !p-0 !text-[var(--gray-1)] hover:!bg-[var(--accent-10)]"
-        disabled={disabled || !message.trim()}
-        type="submit"
-        variant="solid"
+    <div className="space-y-1.5">
+      <form
+        onSubmit={submitMessage}
+        className="flex items-end gap-2 rounded-2xl border border-[var(--gray-5)] bg-[var(--gray-2)]/90 p-2 shadow-sm transition-all focus-within:border-[var(--accent-7)] focus-within:ring-2 focus-within:ring-[var(--accent-4)]/60"
       >
-        <ArrowUp size={18} />
-      </Button>
-    </form>
+        <Textarea
+          aria-label="اكتب رسالتك"
+          autoComplete="off"
+          className="!min-h-11 !max-h-36 !resize-none !rounded-xl !border-0 !bg-transparent !px-3 !py-2.5 !leading-relaxed !text-[var(--gray-12)] !shadow-none placeholder:!text-[var(--gray-9)] [field-sizing:content] focus:!outline-none focus:!ring-0"
+          disabled={disabled}
+          onChange={(event) => setMessage(event.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder="اكتب رسالتك..."
+          rows={1}
+          value={message}
+        />
+        <Button
+          aria-label="إرسال الرسالة"
+          className="!h-10 !w-10 !shrink-0 !rounded-xl !bg-[var(--accent-9)] !p-0 !text-[var(--accent-contrast)] hover:!bg-[var(--accent-10)] disabled:!opacity-45"
+          disabled={disabled || !message.trim()}
+          type="submit"
+          variant="solid"
+        >
+          <ArrowUp size={18} />
+        </Button>
+      </form>
+      <Text as="p" size="1" className="px-1 text-[11px] text-[var(--gray-9)]">
+        اضغط Enter للإرسال أو Shift + Enter لسطر جديد
+      </Text>
+    </div>
   );
 }
