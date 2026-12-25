@@ -5,6 +5,7 @@ import { lazy, Suspense } from "react";
 import type { QuizQuestionItem } from "../../shared/types/Quiz.types";
 import { QuizHint } from "./QuizHint";
 import { OptionsList } from "./multiple_choice/OptionsList";
+import { MathJax } from "better-react-mathjax";
 
 const QuizEditor = lazy(() =>
   import("./QuizEditor").then((module) => ({ default: module.QuizEditor })),
@@ -19,8 +20,9 @@ export function QuizQuestion({
   questionItems,
   editorDisabled,
 }: QuizQuestionProps) {
+ 
   return (
-    <>
+    <MathJax dynamic>
       {Array.isArray(questionItems) &&
         questionItems.map((quiz) => {
           switch (quiz.type) {
@@ -57,6 +59,6 @@ export function QuizQuestion({
               );
           }
         })}{" "}
-    </>
+    </MathJax>
   );
 }
