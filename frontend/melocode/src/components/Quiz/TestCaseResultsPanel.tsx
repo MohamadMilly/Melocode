@@ -123,7 +123,7 @@ export function TestCaseResultsPanel({
       aria-label="نتائج حالات الاختبار"
       aria-live="polite"
       dir="rtl"
-      className="mt-4 h-full overflow-y-auto rounded-2xl bg-[var(--gray-1)]/95 p-2 shadow-lg backdrop-blur-xl sm:p-2"
+      className="mt-1 h-full overflow-y-auto rounded-2xl bg-[var(--gray-1)]/95 p-2 shadow-lg backdrop-blur-xl sm:p-2"
     >
       <Box className="mx-auto w-full max-w-screen-2xl overflow-hidden rounded-2xl border border-[var(--gray-6)] bg-[var(--gray-1)]">
         <Flex
