@@ -1,6 +1,5 @@
 import { useState } from "react";
 import type { QuizSubmission } from "@app/types";
-import { useQuizContext } from "../../contexts/QuizContext";
 import { useGiveUpToQuiz } from "../api/me/useGiveUpToQuiz";
 import { useCheckCodeAnswer } from "../api/quiz/useCheckCodeAnswer";
 import { useSubmitQuizAnswer } from "../api/quiz/useSubmitQuizAnswer";
@@ -12,7 +11,8 @@ type UseQuizControlsParams = {
   quiz: QuizData;
   slug: string;
   hasGivenUp: boolean;
-
+  userAnswer: string;
+  submission: QuizSubmission | null;
   goNext: () => void;
 };
 
@@ -20,10 +20,10 @@ export function useQuizControls({
   quiz,
   slug,
   hasGivenUp,
-
+  userAnswer,
+  submission,
   goNext,
 }: UseQuizControlsParams): QuizControlsState {
-  const { userAnswer, submission } = useQuizContext();
   const [latestResult, setLatestResult] = useState<{
     isCorrect: boolean;
   } | null>(null);

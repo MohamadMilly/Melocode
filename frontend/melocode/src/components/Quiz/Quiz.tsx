@@ -47,6 +47,25 @@ export function Quiz({
   const hasCorrectSubmission = submission?.isCorrect ?? false;
   const hasGivenUp = !!giveUpData;
 
+  const {
+    latestResult,
+    isGivingUp,
+    isSubmitDisabled,
+    isQuizCompleted,
+    statusFlags,
+    errors,
+    testCaseResults,
+    handleSubmit,
+    handleGiveUp,
+  } = useQuizControls({
+    quiz,
+    slug,
+    hasGivenUp,
+    userAnswer,
+    submission,
+    goNext,
+  });
+
   useEffect(() => {
     if (submission) {
       setUserAnswer(submission.content);
@@ -118,82 +137,30 @@ export function Quiz({
               تم الاستسلام عن هذا التمرين
             </Text>
           )}
-          <QuizControlsContent
-            quiz={quiz}
-            slug={slug}
-            hasGivenUp={hasGivenUp}
-            goNext={goNext}
-            hasAnswer={!!userAnswer}
-            isSolutionVisible={isSolutionVisible}
-            isAuthenticated={!!user}
-            onToggleSolution={handleToggleSolution}
-          />
+
+          {user ? (
+            <QuizControls
+              hasAnswer={!!userAnswer}
+              isSolutionVisible={isSolutionVisible}
+              errors={errors}
+              latestResult={latestResult}
+              isQuizCompleted={isQuizCompleted}
+              handleSubmit={handleSubmit}
+              statusFlags={statusFlags}
+              isSubmitDisabled={isSubmitDisabled}
+              isGivingUp={isGivingUp}
+              onToggleSolution={handleToggleSolution}
+              handleGiveUp={handleGiveUp}
+            />
+          ) : (
+            <Text dir="auto">سجل الدخول أو أنشئ حساب لتتمكن من الإجابة.</Text>
+          )}
 
           {isSolutionVisible && <QuizSolution quizId={quizId} />}
+
+          <TestCaseResultsPanel results={testCaseResults} />
         </Flex>
       </Tabs.Content>
     </QuizProvider>
-  );
-}
-
-type QuizControlsContentProps = {
-  quiz: QuizData;
-  slug: string;
-  hasGivenUp: boolean;
-  goNext: () => void;
-  hasAnswer: boolean;
-  isSolutionVisible: boolean;
-  isAuthenticated: boolean;
-  onToggleSolution: () => void;
-};
-
-function QuizControlsContent({
-  quiz,
-  slug,
-  hasGivenUp,
-  goNext,
-  hasAnswer,
-  isSolutionVisible,
-  isAuthenticated,
-  onToggleSolution,
-}: QuizControlsContentProps) {
-  const {
-    latestResult,
-    isGivingUp,
-    isSubmitDisabled,
-    isQuizCompleted,
-    statusFlags,
-    errors,
-    testCaseResults,
-    handleSubmit,
-    handleGiveUp,
-  } = useQuizControls({
-    quiz,
-    slug,
-    hasGivenUp,
-    goNext,
-  });
-
-  return (
-    <>
-      {isAuthenticated ? (
-        <QuizControls
-          hasAnswer={hasAnswer}
-          isSolutionVisible={isSolutionVisible}
-          errors={errors}
-          latestResult={latestResult}
-          isQuizCompleted={isQuizCompleted}
-          handleSubmit={handleSubmit}
-          statusFlags={statusFlags}
-          isSubmitDisabled={isSubmitDisabled}
-          isGivingUp={isGivingUp}
-          onToggleSolution={onToggleSolution}
-          handleGiveUp={handleGiveUp}
-        />
-      ) : (
-        <Text dir="auto">سجل الدخول أو أنشئ حساب لتتمكن من الإجابة.</Text>
-      )}
-      <TestCaseResultsPanel results={testCaseResults} />
-    </>
   );
 }
