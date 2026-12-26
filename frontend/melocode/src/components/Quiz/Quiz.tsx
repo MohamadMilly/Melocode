@@ -6,11 +6,16 @@ import { useAuth } from "../../contexts/AuthContext";
 
 import { QuizLevelBadge } from "./QuizLevelBadge";
 import { QuizQuestion } from "./QuizQuestion";
-import type { QuizGiveUp, QuizSubmission } from "@app/types";
+import type { QuizGiveUp, QuizSubmission, TestCase } from "@app/types";
 import { SubmissionStatusBanner } from "./SubmissionStatusBanner";
-import type { QuizData } from "../../shared/types/Quiz.types";
+import type {
+  QuizData,
+  QuizTestCaseResult,
+} from "../../shared/types/Quiz.types";
 import { QuizProvider } from "../../providers/QuizProvider";
 import { QuizControls } from "./QuizControls";
+import { useQuizControls } from "../../hooks/utils/useQuizControls";
+import { TestCaseResultsPanel } from "./TestCaseResultsPanel";
 
 type QuizProps = {
   name: string;
@@ -44,6 +49,24 @@ export function Quiz({
 
   const hasCorrectSubmission = submission?.isCorrect ?? false;
   const hasGivenUp = !!giveUpData;
+
+  const {
+    latestResult,
+    isGivingUp,
+    isSubmitDisabled,
+    isQuizCompleted,
+    statusFlags,
+    errors,
+    testCaseResults,
+    handleSubmit,
+    handleGiveUp,
+  } = useQuizControls({
+    quiz,
+    slug,
+    hasGivenUp,
+
+    goNext,
+  });
 
   useEffect(() => {
     if (submission) {
@@ -119,18 +142,24 @@ export function Quiz({
           {user ? (
             <QuizControls
               hasAnswer={!!userAnswer}
-              quiz={quiz}
-              slug={slug}
-              hasGivenUp={hasGivenUp}
               isSolutionVisible={isSolutionVisible}
+              errors={errors}
+              latestResult={latestResult}
+              isQuizCompleted={isQuizCompleted}
+              handleSubmit={handleSubmit}
+              statusFlags={statusFlags}
+              isSubmitDisabled={isSubmitDisabled}
+              isGivingUp={isGivingUp}
               onToggleSolution={handleToggleSolution}
-              goNext={goNext}
+              handleGiveUp={handleGiveUp}
             />
           ) : (
             <Text dir="auto">سجل الدخول أو أنشئ حساب لتتمكن من الإجابة.</Text>
           )}
 
           {isSolutionVisible && <QuizSolution quizId={quizId} />}
+
+          <TestCaseResultsPanel results={testCaseResults} />
         </Flex>
       </Tabs.Content>
     </QuizProvider>

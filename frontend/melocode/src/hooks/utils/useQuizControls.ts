@@ -6,6 +6,7 @@ import { useCheckCodeAnswer } from "../api/quiz/useCheckCodeAnswer";
 import { useSubmitQuizAnswer } from "../api/quiz/useSubmitQuizAnswer";
 import { QUIZ_TYPES } from "../../shared/constants/quiz.type";
 import type { QuizData } from "../../shared/types/Quiz.types";
+import type { QuizControlsState } from "../../shared/types/QuizControlsState.types";
 
 type UseQuizControlsParams = {
   quiz: QuizData;
@@ -21,7 +22,7 @@ export function useQuizControls({
   hasGivenUp,
 
   goNext,
-}: UseQuizControlsParams) {
+}: UseQuizControlsParams): QuizControlsState {
   const { userAnswer, submission } = useQuizContext();
   const [latestResult, setLatestResult] = useState<{
     isCorrect: boolean;

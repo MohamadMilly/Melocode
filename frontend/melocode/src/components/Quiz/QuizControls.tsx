@@ -1,50 +1,40 @@
 import { Button, Flex } from "@radix-ui/themes";
-import type { QuizData } from "../../shared/types/Quiz.types";
 import { ErrorElement } from "../ui/ErrorElement";
 import { GiveUpAlertDialog } from "./GiveUpAlertDialog";
 import { SubmissionFeedback } from "./QuizSubmissionFeedback";
-import { useQuizControls } from "../../hooks/utils/useQuizControls";
-import { getSubmitButtonLabel } from "../../shared/utils/getSubmitButtonLabel";
-import { TestCaseResultsPanel } from "./TestCaseResultsPanel";
 
-type QuizControlsProps = {
-  quiz: QuizData;
-  slug: string;
-  hasGivenUp: boolean;
+import { getSubmitButtonLabel } from "../../shared/utils/getSubmitButtonLabel";
+import type { QuizControlsState } from "../../shared/types/QuizControlsState.types";
+
+type QuizControlsProps = Pick<
+  QuizControlsState,
+  | "errors"
+  | "latestResult"
+  | "isQuizCompleted"
+  | "handleSubmit"
+  | "statusFlags"
+  | "isSubmitDisabled"
+  | "isGivingUp"
+  | "handleGiveUp"
+> & {
   isSolutionVisible: boolean;
   hasAnswer: boolean;
-
   onToggleSolution: () => void;
-  goNext: () => void;
 };
 
 export function QuizControls({
-  quiz,
-  slug,
-  hasGivenUp,
   isSolutionVisible,
   hasAnswer,
+  errors,
+  isQuizCompleted,
+  handleSubmit,
+  statusFlags,
+  latestResult,
+  isSubmitDisabled,
+  isGivingUp,
   onToggleSolution,
-  goNext,
+  handleGiveUp,
 }: QuizControlsProps) {
-  const {
-    latestResult,
-    isGivingUp,
-    isSubmitDisabled,
-    isQuizCompleted,
-    statusFlags,
-    errors,
-    testCaseResults,
-    handleSubmit,
-    handleGiveUp,
-  } = useQuizControls({
-    quiz,
-    slug,
-    hasGivenUp,
-
-    goNext,
-  });
-
   return (
     <>
       <SubmissionFeedback
@@ -79,8 +69,6 @@ export function QuizControls({
           disabled={isQuizCompleted}
         />
       </Flex>
-
-      <TestCaseResultsPanel results={testCaseResults} />
     </>
   );
 }
