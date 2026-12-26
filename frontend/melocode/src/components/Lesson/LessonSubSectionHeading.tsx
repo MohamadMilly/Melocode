@@ -9,7 +9,7 @@ export function LessonSubSectionHeading({ children, ...props }: HeadingProps) {
       size={"5"}
       my={"6"}
       as="h3"
-      className="border-b-4 border-[var(--accent-6)] pb-4 w-fit"
+      className="border-b-4 text-balance border-[var(--accent-6)] pb-4 w-fit"
     >
       {children}
     </Heading>

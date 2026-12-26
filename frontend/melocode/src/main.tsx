@@ -19,7 +19,8 @@ const client = new QueryClient({
     queries: {
       retry: 1,
     },
-  }});
+  },
+});
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

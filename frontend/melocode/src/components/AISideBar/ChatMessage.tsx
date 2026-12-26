@@ -8,11 +8,12 @@ import { ErrorBoundary } from "react-error-boundary";
 
 export function ChatMessage({ message }: { message: ChatMessageData }) {
   const isUser = message.role === "user";
-  
+
   return (
-    <div className={`flex items-end gap-2 ${isUser ? "justify-start" : "justify-end"}`}>
+    <div
+      className={`flex items-end gap-2 ${isUser ? "justify-start" : "justify-end"}`}
+    >
       <div
-        dir="auto"
         className={`max-w-[99%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-xs ${
           isUser
             ? "rounded-br-sm border border-[var(--accent-6)]/75 bg-[var(--accent-3)] text-[var(--gray-12)]"
@@ -29,7 +30,7 @@ export function ChatMessage({ message }: { message: ChatMessageData }) {
               <BrainCircuit size={13} aria-hidden="true" />
               <span>المعلّم</span>
             </div>
-            <div className="[&>*:last-child]:!mb-0">
+            <div dir="auto" className="[&>*:last-child]:!mb-0">
               <MDXProvider components={markDownComponents}>
                 <DynamicMarkdown rawText={message.content} />
               </MDXProvider>

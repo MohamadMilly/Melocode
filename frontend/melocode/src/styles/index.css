@@ -84,21 +84,15 @@
     field-sizing: content !important;
   }
 
-  mjx-container:not(table mjx-container) {
-    direction: ltr;
-    unicode-bidi: isolate;
+  mjx-container {
+    direction: ltr !important;
+    unicode-bidi: isolate !important;
     overflow-x: auto;
   }
 
-  code:not(.ace_editor *),
-  mark:not(.ace_editor *),
-  span:not(.ace_editor *) {
-    unicode-bidi: isolate !important;
-    text-wrap:nowrap;
-  }
-
-  li,p {
-    text-wrap: wrap;
+  
+  li {
+    line-height: 1.8;
   }
 }
 

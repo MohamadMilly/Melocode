@@ -6,7 +6,7 @@ export function HighLight({ children }: { children: ReactNode }) {
     <Text
       as="span"
       dir="auto"
-      className="highlight bg-[var(--accent-9)]/20 [unicode-bidi:isolate] rounded-lg py-[1px] px-1"
+      className="highlight bg-[var(--accent-9)]/20 [unicode-bidi:isolate]! rounded-lg py-[1px] px-1"
     >
       {children}
     </Text>
